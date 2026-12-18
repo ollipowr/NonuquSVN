@@ -59,7 +59,7 @@ export interface SvnSettings {
   singleProject: boolean;
   aiRules: string;
   uiLanguage: Locale;
-  /** Multiplier for all UI text sizes (see --nonu-font-scale). */
+  /** Multiplier for all UI text sizes (see --uiui-font-scale). */
   fontScale: number;
   formatterRules: FormatterRule[];
   /** Undo snapshots older than this many days are pruned. */
@@ -119,7 +119,7 @@ export function loadSettings(storage: HostStorage): SvnSettings {
 
 export function applyFontScale(scale: number) {
   document.documentElement.style.setProperty(
-    '--nonu-font-scale',
+    '--uiui-font-scale',
     String(scale),
   );
 }

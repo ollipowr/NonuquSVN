@@ -1,5 +1,4 @@
-import { Button } from '@nonu/components/ui/Button';
-import { TextInput } from '@nonu/components/ui/TextInput';
+import { Button, TextInput, UiuIcon } from 'uiuiui';
 import './FileFilter.css';
 
 type FileFilterProps = {
@@ -20,12 +19,7 @@ export function FileFilter({
 }: FileFilterProps) {
   return (
     <div className={['svn-file-filter', className].filter(Boolean).join(' ')}>
-      <span
-        className="material-symbols-outlined svn-file-filter__icon"
-        aria-hidden="true"
-      >
-        search
-      </span>
+      <UiuIcon name="search" className="svn-file-filter__icon" />
       <TextInput
         variant="bare"
         size="sm"
@@ -46,7 +40,7 @@ export function FileFilter({
           aria-label={clearLabel}
           onClick={() => onChange('')}
         >
-          <span className="material-symbols-outlined">close</span>
+          <UiuIcon name="close" />
         </Button>
       )}
     </div>

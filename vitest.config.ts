@@ -3,9 +3,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   resolve: {
-    alias: {
-      '@nonu': path.resolve(__dirname, 'src'),
-    },
+    dedupe: ['react', 'react-dom'],
+    alias: [{ find: '@nonu', replacement: path.resolve(__dirname, 'src') }],
   },
   test: {
     // parseLogXml uses DOMParser, which exists in the renderer but not in Node.

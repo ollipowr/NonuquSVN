@@ -1,0 +1,25 @@
+.svn-shell {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  min-width: 0;
+}
+
+.svn-shell > .svn-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto;
+}
+
+/* A non-"changes" view replaces the panel content completely. Overlays
+   (auth/confirm/detail dialogs) stay reachable. */
+.svn-panel--inactive
+> :not(.svn-detail-overlay):not(.dialog-overlay):not(.svn-branches):not(
+  .svn-compare
+):not(.svn-log-view):not(.svn-repo):not(.svn-settings):not(
+  .uiui-context-menu
+):not(.svn-project-overview):not(.uiui-output-dock):not(.uiui-toast):not(
+  .reflog-view
+) {
+  display: none !important;
+}

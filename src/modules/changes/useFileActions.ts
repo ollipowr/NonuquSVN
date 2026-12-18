@@ -1,5 +1,4 @@
 import { t } from '@nonu/app/i18n';
-import type { useConfirmation } from '@nonu/hooks';
 import type { HostAdapter } from '@nonu/host/types';
 import { readFileRaw, svnSetIgnoreProperty } from '@nonu/stores';
 import {
@@ -15,6 +14,7 @@ import {
   unlockFiles,
 } from '@nonu/svn';
 import { useState } from 'react';
+import type { useConfirmation } from 'uiuiui';
 
 import { hasConflictMarkers } from './conflicts.js';
 import { confirmRestore } from './restoreFlow.js';

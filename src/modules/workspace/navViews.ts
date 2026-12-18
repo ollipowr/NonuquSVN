@@ -1,5 +1,5 @@
 import { t } from '@nonu/app/i18n';
-import type { ActivityView } from '@nonu/components/layout/ActivityBar';
+import type { ActivityView } from 'uiuiui';
 import type { WorkspaceViewId } from './WorkspaceView.js';
 export function buildNavViews(o: {
   hasWorkspace: boolean;

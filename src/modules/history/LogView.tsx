@@ -1,15 +1,5 @@
 import { t } from '@nonu/app/i18n';
 import {
-  Button,
-  ContextMenu,
-  type ContextMenuItem,
-  ProgressBar,
-  Splitter,
-  ViewHeader,
-} from '@nonu/components';
-import { TextInput } from '@nonu/components/ui/TextInput';
-import { useResize } from '@nonu/hooks';
-import {
   type DiffFiles,
   type DiffHeaders,
   DiffPanel,
@@ -20,6 +10,17 @@ import {
 } from '@nonu/modules/changes';
 import type { SvnLogEntry, SvnLogPath } from '@nonu/svn';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Button,
+  ContextMenu,
+  type ContextMenuItem,
+  ProgressBar,
+  Splitter,
+  TextInput,
+  UiuIcon,
+  useResize,
+  ViewHeader,
+} from 'uiuiui';
 
 import { RevisionList, svnLogEntryToRevision } from './RevisionList.js';
 
@@ -382,7 +383,7 @@ export function LogView({
           onClick={() => void refresh()}
           disabled={loading}
         >
-          <span className="material-symbols-outlined">refresh</span>
+          <UiuIcon name="refresh" />
         </Button>
       </ViewHeader>
       {error && (
@@ -420,9 +421,7 @@ export function LogView({
                     title={t('logDateFrom') as string}
                     onClick={() => fromInput.current?.showPicker()}
                   >
-                    <span className="material-symbols-outlined">
-                      calendar_month
-                    </span>
+                    <UiuIcon name="calendar_month" />
                   </button>
                 </div>
               </label>
@@ -446,9 +445,7 @@ export function LogView({
                     title={t('logDateTo') as string}
                     onClick={() => toInput.current?.showPicker()}
                   >
-                    <span className="material-symbols-outlined">
-                      calendar_month
-                    </span>
+                    <UiuIcon name="calendar_month" />
                   </button>
                 </div>
               </label>
@@ -463,7 +460,7 @@ export function LogView({
                     void refresh({ limit: 100, verbose: true });
                   }}
                 >
-                  <span className="material-symbols-outlined">close</span>
+                  <UiuIcon name="close" />
                 </Button>
               )}
             </div>
@@ -497,7 +494,15 @@ export function LogView({
             <ProgressBar active={loading || paging} />
           </div>
         </div>
-        <Splitter direction="h" onMouseDown={resize} />
+        <Splitter
+          direction="h"
+          onMouseDown={resize}
+          value={width}
+          min={20}
+          max={() => 100 - detailWidth - 20}
+          onChange={setWidth}
+          step={2}
+        />
         <article className="svn-log-detail">
           {active ? (
             <>
@@ -547,7 +552,15 @@ export function LogView({
             <div className="svn-log-state">{t('noLogEntries') as string}</div>
           )}
         </article>
-        <Splitter direction="h" onMouseDown={resizeDetail} />
+        <Splitter
+          direction="h"
+          onMouseDown={resizeDetail}
+          value={detailWidth}
+          min={15}
+          max={() => 100 - width - 20}
+          onChange={setDetailWidth}
+          step={2}
+        />
         <section className="svn-log-diff">
           <DiffPanel
             ref={diffRef}

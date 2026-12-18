@@ -12,7 +12,7 @@
   max-width: 240px;
 }
 
-.svn-workspace-bar .svn-select-trigger {
+.svn-workspace-bar .uiui-select-trigger {
   width: 100%;
   box-sizing: border-box;
   height: 40px;
@@ -21,26 +21,26 @@
   text-align: left;
   background: transparent;
   border-color: transparent;
-  border-radius: 5px;
+  border-radius: var(--uiui-radius-sm);
 }
 
-.svn-workspace-bar .svn-select-trigger:hover:not(.is-open) {
-  background: var(--nonu-bg-hover);
+.svn-workspace-bar .uiui-select-trigger:hover:not(.is-open) {
+  background: var(--uiui-bg-hover);
 }
 
-.svn-workspace-bar .svn-select-trigger.is-open {
-  background: var(--nonu-bg-tertiary);
+.svn-workspace-bar .uiui-select-trigger.is-open {
+  background: var(--uiui-bg-tertiary);
 }
 
-.svn-workspace-bar .svn-select-trigger:focus-visible {
-  outline: 2px solid var(--nonu-primary);
+.svn-workspace-bar .uiui-select-trigger:focus-visible {
+  outline: 2px solid var(--uiui-primary);
   outline-offset: 2px;
 }
 
 .svn-workspace-choice-icon {
   flex: none;
-  color: var(--nonu-primary);
-  font-size: var(--nonu-icon-xl);
+  color: var(--uiui-primary);
+  font-size: var(--uiui-icon-xl);
 }
 
 .svn-workspace-choice-text {
@@ -52,70 +52,69 @@
 }
 
 .svn-workspace-choice-kicker {
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-xs);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-xs);
   line-height: 1;
 }
 
-.svn-workspace-choice-text .svn-select-label {
-  color: var(--nonu-text);
-  font-size: var(--nonu-text-base);
+.svn-workspace-choice-text .uiui-select-label {
+  color: var(--uiui-text);
+  font-size: var(--uiui-text-base);
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.svn-workspace-bar .svn-select-popup {
-  top: calc(100% + 8px);
-  width: max(100%, 300px);
+.svn-workspace-bar .uiui-select-popup {
+  width: max(var(--uiui-anchor-w, 100%), 300px);
   max-width: min(380px, 90vw);
   padding: 5px;
-  border-radius: 7px;
+  border-radius: var(--uiui-radius-md);
 }
 
-.svn-workspace-bar .svn-select-panel-head {
+.svn-workspace-bar .uiui-select-panel-head {
   padding: 7px 8px 8px;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  border-bottom: 1px solid var(--nonu-border);
+  border-bottom: 1px solid var(--uiui-border);
   margin-bottom: 3px;
 }
 
-.svn-workspace-bar .svn-select-panel-head strong {
-  color: var(--nonu-text);
-  font-size: var(--nonu-text-base);
+.svn-workspace-bar .uiui-select-panel-head strong {
+  color: var(--uiui-text);
+  font-size: var(--uiui-text-base);
 }
 
-.svn-workspace-bar .svn-select-panel-head span {
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-sm);
+.svn-workspace-bar .uiui-select-panel-head span {
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-sm);
   line-height: 1.4;
 }
 
-.svn-workspace-bar .svn-select-popup .svn-menu-item {
+.svn-workspace-bar .uiui-select-popup .uiui-menu-item {
   min-height: 32px;
   padding: 5px 8px;
-  border-radius: 4px;
-  font-size: var(--nonu-text-md);
+  border-radius: var(--uiui-radius-sm);
+  font-size: var(--uiui-text-md);
 }
 
-.svn-workspace-bar .svn-select-row-icon {
+.svn-workspace-bar .uiui-select-row-icon {
   flex: none;
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-icon-md);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-icon-md);
 }
 
-.svn-workspace-bar .svn-select-popup [aria-selected="true"] {
-  background: var(--nonu-bg-hover);
+.svn-workspace-bar .uiui-select-popup [aria-selected="true"] {
+  background: var(--uiui-bg-hover);
 }
 
-.svn-workspace-bar .svn-menu-sep {
+.svn-workspace-bar .uiui-menu-sep {
   margin: 5px 3px;
 }
 
-.svn-workspace-bar .svn-select-popup > button:last-child {
-  color: var(--nonu-primary);
+.svn-workspace-bar .uiui-select-popup > button:last-child {
+  color: var(--uiui-primary);
   font-weight: 600;
 }
 
@@ -126,7 +125,7 @@
 
 .svn-workspace-bar .svn-workspace-up-to-date:disabled {
   background: transparent;
-  border: 1px solid var(--nonu-border);
-  color: var(--nonu-text-muted);
+  border: 1px solid var(--uiui-border);
+  color: var(--uiui-text-muted);
   opacity: 1;
 }

@@ -1,11 +1,4 @@
 import { t } from '@nonu/app/i18n';
-import {
-  ActionButton,
-  Button,
-  ConfirmDialog,
-  ContextMenu,
-  type ContextMenuItem,
-} from '@nonu/components';
 import type { HostStorage } from '@nonu/host/types';
 import {
   loadProjectStore,
@@ -27,6 +20,14 @@ import {
 } from '@nonu/modules/workspace/workspaceStore';
 import { loadPersistentSnapshot } from '@nonu/stores';
 import React, { useEffect, useRef, useState } from 'react';
+import {
+  ActionButton,
+  Button,
+  ConfirmDialog,
+  ContextMenu,
+  type ContextMenuItem,
+  UiuIcon,
+} from 'uiuiui';
 import { ProjectGroup } from './ProjectGroup.js';
 import { ResumeCard } from './ResumeCard.js';
 import {
@@ -42,7 +43,7 @@ import './StartPage.css';
 
 const EXPANDED_KEY = 'nonuqu.home.expanded';
 
-/** Brand mark in theme colors: the tile uses --nonu-primary, the glyph uses the page color. */
+/** Brand mark in theme colors: the tile uses --uiui-primary, the glyph uses the page color. */
 function BrandLogo() {
   return (
     <svg className="svn-home-logo" viewBox="0 0 160 160" aria-hidden="true">
@@ -335,10 +336,10 @@ export function StartPage({
             title={t('homeRefresh') as string}
             onClick={() => setRefreshTick((n) => n + 1)}
           >
-            <span className="material-symbols-outlined">refresh</span>
+            <UiuIcon name="refresh" />
           </Button>
           <Button icon title={t('homeAdd') as string} onClick={openAddMenu}>
-            <span className="material-symbols-outlined">add</span>
+            <UiuIcon name="add" />
           </Button>
         </header>
         {!children && projects.length > 0 && (

@@ -1,7 +1,7 @@
 import { t } from '@nonu/app/i18n';
-import { Button, Dialog, StructuredListRow } from '@nonu/components';
 import type { HostAdapter } from '@nonu/host/types';
 import type { OperationNotice } from '@nonu/svn';
+import { Button, Dialog, StructuredListRow } from 'uiuiui';
 import { restoreSnapshotFiles } from './restoreFlow.js';
 import { useSnapshotRecords } from './snapshotData.js';
 

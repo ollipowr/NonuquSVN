@@ -1,27 +1,15 @@
+import { globalStorage, NAV_EXPANDED_KEY } from '@nonu/app/globalStorage';
 import { t } from '@nonu/app/i18n';
-import {
-  ActivityBar,
-  AuthDialog,
-  Button,
-  ConfirmDialog,
-  ContextMenu,
-  type ContextMenuItem,
-  Dialog,
-  type LogEntry,
-  OutputDock,
-  Splitter,
-  Toast,
-  useListSelection,
-  useOutputToggleAction,
-  ViewHeader,
-} from '@nonu/components';
-import { useConfirmation, useContextMenu, useResize } from '@nonu/hooks';
+import { outputDockProps } from '@nonu/app/outputDock';
 import type { HostAdapter } from '@nonu/host/types';
+import { AuthDialog } from '@nonu/modules/auth/AuthDialog';
+import { CleanupDialog } from '@nonu/modules/auth/CleanupDialog';
 import type { BranchRegistry } from '@nonu/modules/branches/branches';
 import { MergeView } from '@nonu/modules/branches/MergeView';
 import {
   buildChangeMenu,
   ChangesView,
+  COMMIT_MIN_HEIGHT,
   CommitComposer,
   type DiffPanelHandle,
   diffCacheEntryKey,
@@ -70,12 +58,6 @@ import {
   setPanelHost,
 } from '@nonu/stores';
 import {
-  appendOutput,
-  setOutputBusy,
-  setOutputCollapsed,
-  setOutputVisible,
-} from '@nonu/stores/outputLog';
-import {
   commandTooLong,
   findDirectories,
   type OperationNotice as Pill,
@@ -103,6 +85,29 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import {
+  ActivityBar,
+  appendOutput,
+  Button,
+  ConfirmDialog,
+  ContextMenu,
+  type ContextMenuItem,
+  Dialog,
+  type LogEntry,
+  OutputDock,
+  Splitter,
+  setOutputBusy,
+  setOutputCollapsed,
+  setOutputVisible,
+  Toast,
+  UiuIcon,
+  useConfirmation,
+  useContextMenu,
+  useListSelection,
+  useOutputToggleAction,
+  useResize,
+  ViewHeader,
+} from 'uiuiui';
 import { mergeRegistryForWorkspace } from './mergeWorkspace.js';
 import { buildNavViews } from './navViews.js';
 import { isListed } from './statusBadges.js';
@@ -123,6 +128,7 @@ const DIFF_MODE_KEY = 'svn.diffMode';
 const LIST_WIDTH_KEY = 'svn.listWidth';
 const COMMIT_HEIGHT_KEY = 'svn.commitHeight';
 const COMMIT_DEFAULT_HEIGHT = 100;
+const LIST_MIN_WIDTH = 240;
 
 /** State a host can render in its own chrome (e.g. the standalone title bar). */
 export interface WorkspaceChrome {
@@ -397,6 +403,7 @@ export function WorkspaceView({
   // stale WC revision that svn info reports until the next svn update.
   const committedRevRef = useRef<string | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
+  const changesRef = useRef<HTMLDivElement | null>(null);
 
   const autoRefresh = settings.autoRefresh;
   const settingsRef = useRef(settings);
@@ -525,8 +532,8 @@ export function WorkspaceView({
       return body
         ? {
             value: (event) => event.clientX - body.getBoundingClientRect().left,
-            min: 240,
-            max: () => body.getBoundingClientRect().width - 240,
+            min: LIST_MIN_WIDTH,
+            max: () => body.getBoundingClientRect().width - LIST_MIN_WIDTH,
           }
         : null;
     },
@@ -535,6 +542,19 @@ export function WorkspaceView({
       void host.storage.set(LIST_WIDTH_KEY, value);
     },
   });
+  const storeListWidth = (value: number) => {
+    setListWidth(value);
+    void host.storage.set(LIST_WIDTH_KEY, value);
+  };
+  const maxListWidth = () =>
+    (bodyRef.current?.getBoundingClientRect().width ?? 0) - LIST_MIN_WIDTH;
+  const storeCommitHeight = (value: number) => {
+    setCommitHeight(value);
+    void host.storage.set(COMMIT_HEIGHT_KEY, value);
+  };
+  const maxCommitHeight = () =>
+    (bodyRef.current?.closest('.svn-panel')?.getBoundingClientRect().height ??
+      0) - 200;
   const startCommitSplitterDrag = useResize({
     start: (event) => {
       const panel = event.currentTarget.closest('.svn-panel');
@@ -542,7 +562,7 @@ export function WorkspaceView({
       return panel
         ? {
             value: (next) => commitHeight + startY - next.clientY,
-            min: 60,
+            min: COMMIT_MIN_HEIGHT,
             max: () => panel.getBoundingClientRect().height - 200,
           }
         : null;
@@ -833,21 +853,31 @@ export function WorkspaceView({
     refreshInflight.current = null;
     await refresh();
   }, [refresh]);
-  const { run, pendingAuth, authBusy, onAuthSubmit, cancelAuth } =
-    useSvnOperation({
-      setBusy,
-      setPill,
-      appendLog,
-      refresh: refreshAfterOperation,
-      onUndo: (snapshotId) =>
-        void undoOperation({
-          host,
-          cwd,
-          snapshotId,
-          show: showConfirm,
-          setPill,
-        }),
-    });
+  const {
+    run,
+    pendingAuth,
+    authBusy,
+    onAuthSubmit,
+    cancelAuth,
+    pendingLock,
+    lockBusy,
+    onLockCleanup,
+    cancelLock,
+  } = useSvnOperation({
+    cwd,
+    setBusy,
+    setPill,
+    appendLog,
+    refresh: refreshAfterOperation,
+    onUndo: (snapshotId) =>
+      void undoOperation({
+        host,
+        cwd,
+        snapshotId,
+        show: showConfirm,
+        setPill,
+      }),
+  });
 
   const activeChange = changes.find((c) => c.path === active);
   // Open the editable view at once: it loads BASE and the working copy itself.
@@ -1372,19 +1402,13 @@ export function WorkspaceView({
   return (
     <div className="svn-shell">
       <ActivityBar
-        storage={host.storage}
-        projectName={activeProject?.name}
-        branchName={
-          registry.entries
-            .find(
-              (entry) =>
-                entry.localPath &&
-                workspaceKey(entry.localPath) === workspaceKey(cwd),
-            )
-            ?.url.replace(/\/+$/, '')
-            .split('/')
-            .pop() ?? repo?.url?.replace(/\/+$/, '').split('/').pop()
-        }
+        storage={globalStorage(host.storage)}
+        storageKey={NAV_EXPANDED_KEY}
+        groupHeadings={{
+          projects:
+            (t('navProject') as string) +
+            (activeProject?.name ? ` - ${activeProject.name}` : ''),
+        }}
         active={activeView}
         noneActive={showSettings}
         onChange={(id) => {
@@ -1433,7 +1457,7 @@ export function WorkspaceView({
               onClick={() => openMerge()}
               disabled={busy || !mergeAvailable}
             >
-              <span className="material-symbols-outlined">merge</span>
+              <UiuIcon name="merge" />
               {t('mergeTitle') as string} …
             </Button>
           )}
@@ -1443,11 +1467,12 @@ export function WorkspaceView({
             onClick={() => void manualRefresh()}
             disabled={busy}
           >
-            <span className="material-symbols-outlined">refresh</span>
+            <UiuIcon name="refresh" />
           </Button>
         </ViewHeader>
         <div className="svn-body" ref={bodyRef}>
           <div
+            ref={changesRef}
             className="svn-changes"
             style={
               listWidth != null ? { flex: `0 0 ${listWidth}px` } : undefined
@@ -1543,12 +1568,21 @@ export function WorkspaceView({
               conflictedSelected={conflictedSelected}
               commitHeight={commitHeight}
               startCommitSplitterDrag={startCommitSplitterDrag}
+              setCommitHeight={storeCommitHeight}
+              maxCommitHeight={maxCommitHeight}
               onGenerateMessage={onGenerateMessage}
               onCommit={onCommit}
             />
           </div>
 
-          <Splitter direction="h" onMouseDown={startSplitterDrag} />
+          <Splitter
+            direction="h"
+            onMouseDown={startSplitterDrag}
+            value={listWidth ?? changesRef.current?.offsetWidth ?? 280}
+            min={LIST_MIN_WIDTH}
+            max={maxListWidth}
+            onChange={storeListWidth}
+          />
 
           <WorkingCopyDiffPane
             active={active}
@@ -1764,6 +1798,15 @@ export function WorkspaceView({
           />
         )}
 
+        {pendingLock && (
+          <CleanupDialog
+            path={pendingLock.path}
+            busy={lockBusy}
+            onCancel={cancelLock}
+            onSubmit={(options) => void onLockCleanup(options)}
+          />
+        )}
+
         {confirmDialog && (
           <ConfirmDialog
             title={confirmDialog.title}
@@ -1785,12 +1828,12 @@ export function WorkspaceView({
             title={t('treeConflictDialogTitle') as string}
             onClose={() => setTreeConflictChoice(null)}
           >
-            <p className="svn-tree-conflict-msg">
+            <p className="uiui-tree-conflict-msg">
               {(t('treeConflictDialogMsg') as (p: string) => string)(
                 treeConflictChoice.path,
               )}
             </p>
-            <div className="svn-tree-conflict-actions">
+            <div className="uiui-tree-conflict-actions">
               <Button
                 variant="primary"
                 icon
@@ -1798,24 +1841,23 @@ export function WorkspaceView({
                   onResolveTreeConflictKeepMine(treeConflictChoice.path)
                 }
               >
-                <span className="material-symbols-outlined">save</span>{' '}
-                {t('treeConflictKeepMine') as string}
+                <UiuIcon name="save" /> {t('treeConflictKeepMine') as string}
               </Button>
               <Button
                 icon
-                className="svn-confirm-btn--danger"
+                className="uiui-confirm-btn--danger"
                 onClick={() =>
                   onResolveTreeConflictAcceptDelete(treeConflictChoice.path)
                 }
               >
-                <span className="material-symbols-outlined">delete</span>{' '}
+                <UiuIcon name="delete" />{' '}
                 {t('treeConflictAcceptDelete') as string}
               </Button>
             </div>
           </Dialog>
         )}
 
-        <OutputDock storage={host.storage} />
+        <OutputDock storage={host.storage} {...outputDockProps} />
         <Toast
           notice={pill}
           onDismiss={() => setPill(null)}

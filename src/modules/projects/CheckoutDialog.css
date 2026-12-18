@@ -4,15 +4,15 @@
 
 .svn-checkout-explain {
   margin: 0 0 12px;
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-sm);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-sm);
 }
 
 .svn-checkout-field {
   display: grid;
   gap: 4px;
   margin-bottom: 8px;
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
 }
 
 .svn-checkout-row {
@@ -22,7 +22,7 @@
   margin-bottom: 8px;
 }
 
-.svn-checkout-row .svn-input {
+.svn-checkout-row .uiui-input {
   flex: 1;
   min-width: 0;
 }
@@ -33,28 +33,28 @@
   max-height: 240px;
   overflow: auto;
   margin-bottom: 8px;
-  border: 1px solid var(--nonu-border);
-  border-radius: 4px;
+  border: 1px solid var(--uiui-border);
+  border-radius: var(--uiui-radius-sm);
 }
 
 .svn-checkout-item {
   padding: 4px 8px;
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
 }
 
 .svn-checkout-muted {
   margin: 0;
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-sm);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-sm);
 }
 
 .svn-checkout-notice {
   margin: 8px 0 0;
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
 }
 
 .svn-checkout-notice--error {
-  color: var(--nonu-error);
+  color: var(--uiui-error);
 }
 
 .svn-checkout-actions {

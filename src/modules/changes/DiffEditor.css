@@ -13,31 +13,31 @@
 }
 
 .svn-diff-collapse-bar {
-  background: var(--nonu-bg-secondary);
-  color: var(--nonu-text-muted);
+  background: var(--uiui-bg-secondary);
+  color: var(--uiui-text-muted);
   border: none;
-  border-left: 1px solid var(--nonu-border);
+  border-left: 1px solid var(--uiui-border);
   padding: 8px 4px;
   width: 26px;
   height: 100%;
   font: inherit;
-  font-size: var(--nonu-text-sm);
-  font-family: var(--nonu-font-mono, monospace);
+  font-size: var(--uiui-text-sm);
+  font-family: var(--uiui-font-mono, monospace);
   cursor: pointer;
   writing-mode: vertical-rl;
   text-align: center;
 }
 
 .svn-diff-collapse-bar:hover {
-  color: var(--nonu-text);
+  color: var(--uiui-text);
 }
 
 .svn-diff-head {
   padding: 5px 10px;
-  border-bottom: 1px solid var(--nonu-border);
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-sm);
-  font-family: var(--nonu-font-mono, monospace);
+  border-bottom: 1px solid var(--uiui-border);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-sm);
+  font-family: var(--uiui-font-mono, monospace);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -55,17 +55,17 @@
 }
 
 .svn-diff-readonly {
-  color: var(--nonu-text-faint);
-  font-size: var(--nonu-icon-sm);
+  color: var(--uiui-text-faint);
+  font-size: var(--uiui-icon-sm);
   flex-shrink: 0;
 }
 
 .svn-diff-collapse {
   background: none;
   border: none;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
   cursor: pointer;
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
   flex-shrink: 0;
 }
 .svn-diff-collapse {
@@ -73,7 +73,7 @@
 }
 
 .svn-diff-collapse:hover {
-  color: var(--nonu-text);
+  color: var(--uiui-text);
 }
 
 .svn-diff-body {
@@ -81,13 +81,13 @@
   overflow: auto;
   margin: 0;
   padding: 4px 0;
-  font-family: var(--nonu-editor-font, var(--nonu-font-mono, monospace));
-  font-size: var(--nonu-text-md);
+  font-family: var(--uiui-editor-font, var(--uiui-font-mono, monospace));
+  font-size: var(--uiui-text-md);
   line-height: 1.5;
   white-space: pre;
   min-height: 0;
-  background: var(--nonu-editor-bg, var(--nonu-bg));
-  color: var(--nonu-text);
+  background: var(--uiui-editor-bg, var(--uiui-bg));
+  color: var(--uiui-text);
 }
 .svn-diff-body--split {
   display: flex;
@@ -102,10 +102,10 @@
   left: 0;
   z-index: 1;
   padding: 5px 10px;
-  border-bottom: 1px solid var(--nonu-border);
-  background: var(--nonu-bg-secondary);
-  color: var(--nonu-text-muted);
-  font: 600 var(--nonu-text-sm) var(--nonu-font-mono, monospace);
+  border-bottom: 1px solid var(--uiui-border);
+  background: var(--uiui-bg-secondary);
+  color: var(--uiui-text-muted);
+  font: 600 var(--uiui-text-sm) var(--uiui-font-mono, monospace);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -119,7 +119,7 @@
   flex: 0 0 4ch;
   padding-right: 8px;
   text-align: right;
-  color: var(--nonu-text-faint);
+  color: var(--uiui-text-faint);
   user-select: none;
 }
 .svn-sign {
@@ -131,36 +131,36 @@
   padding-right: 12px;
 }
 .svn-diff-add {
-  background: color-mix(in srgb, var(--nonu-success, #4ade80) 12%, transparent);
+  background: color-mix(in srgb, var(--uiui-success, #4ade80) 12%, transparent);
 }
 .svn-diff-del {
-  background: color-mix(in srgb, var(--nonu-error, #f87171) 12%, transparent);
+  background: color-mix(in srgb, var(--uiui-error, #f87171) 12%, transparent);
 }
 .svn-diff-word-add {
-  background: color-mix(in srgb, var(--nonu-success, #4ade80) 38%, transparent);
-  border-radius: 2px;
+  background: color-mix(in srgb, var(--uiui-success, #4ade80) 38%, transparent);
+  border-radius: var(--uiui-radius-xs);
 }
 .svn-diff-word-add,
 .svn-diff-word-add * {
-  color: var(--nonu-text);
+  color: var(--uiui-text);
 }
 .svn-diff-word-del {
-  background: color-mix(in srgb, var(--nonu-error, #f87171) 38%, transparent);
-  border-radius: 2px;
+  background: color-mix(in srgb, var(--uiui-error, #f87171) 38%, transparent);
+  border-radius: var(--uiui-radius-xs);
 }
 .svn-diff-add .svn-sign {
-  color: var(--svn-add-sign, var(--nonu-success, #4ade80));
+  color: var(--svn-add-sign, var(--uiui-success, #4ade80));
 }
 .svn-diff-del .svn-sign {
-  color: var(--nonu-error, #f87171);
+  color: var(--uiui-error, #f87171);
 }
 .svn-diff-meta {
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
   font-weight: 600;
 }
 .svn-diff-hunk {
-  color: var(--nonu-primary);
-  background: color-mix(in srgb, var(--nonu-primary) 8%, transparent);
+  color: var(--uiui-primary);
+  background: color-mix(in srgb, var(--uiui-primary) 8%, transparent);
 }
 .svn-diff-meta .svn-code-text,
 .svn-diff-hunk .svn-code-text {
@@ -170,7 +170,7 @@
 /* highlight.js tokens */
 .hljs-comment,
 .hljs-quote {
-  color: var(--nonu-text-faint);
+  color: var(--uiui-text-faint);
   font-style: italic;
 }
 .hljs-keyword,
@@ -237,15 +237,15 @@
   display: inline-flex;
   margin-left: auto;
   margin-right: 6px;
-  border: 1px solid var(--nonu-border);
-  border-radius: 4px;
+  border: 1px solid var(--uiui-border);
+  border-radius: var(--uiui-radius-sm);
   overflow: hidden;
 }
 .svn-diff-hint {
   padding: 6px 10px;
-  font-size: var(--nonu-text-md);
-  color: var(--nonu-text-muted);
-  background: color-mix(in srgb, var(--nonu-primary) 8%, transparent);
+  font-size: var(--uiui-text-md);
+  color: var(--uiui-text-muted);
+  background: color-mix(in srgb, var(--uiui-primary) 8%, transparent);
 }
 .svn-split {
   display: flex;
@@ -257,13 +257,13 @@
   min-width: 0;
 }
 .svn-split-pane + .svn-split-pane {
-  border-left: 1px solid var(--nonu-border);
+  border-left: 1px solid var(--uiui-border);
 }
 .svn-split-same {
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-split-empty {
-  background: color-mix(in srgb, var(--nonu-text) 5%, transparent);
+  background: color-mix(in srgb, var(--uiui-text) 5%, transparent);
 }
 
 .svn-diff-head .svn-mode-toggle {
@@ -276,23 +276,23 @@
 /* Focused change block frame */
 .svn-change-focus {
   box-shadow:
-    inset 2px 0 0 var(--nonu-primary),
-    inset -2px 0 0 var(--nonu-primary);
+    inset 2px 0 0 var(--uiui-primary),
+    inset -2px 0 0 var(--uiui-primary);
 }
 .svn-change-focus.svn-change-start {
   box-shadow:
-    inset 2px 0 0 var(--nonu-primary),
-    inset -2px 0 0 var(--nonu-primary),
-    inset 0 2px 0 var(--nonu-primary);
+    inset 2px 0 0 var(--uiui-primary),
+    inset -2px 0 0 var(--uiui-primary),
+    inset 0 2px 0 var(--uiui-primary);
 }
 .svn-change-focus.svn-change-end {
   box-shadow:
-    inset 2px 0 0 var(--nonu-primary),
-    inset -2px 0 0 var(--nonu-primary),
-    inset 0 -2px 0 var(--nonu-primary);
+    inset 2px 0 0 var(--uiui-primary),
+    inset -2px 0 0 var(--uiui-primary),
+    inset 0 -2px 0 var(--uiui-primary);
 }
 .svn-change-focus.svn-change-start.svn-change-end {
-  box-shadow: inset 0 0 0 2px var(--nonu-primary);
+  box-shadow: inset 0 0 0 2px var(--uiui-primary);
 }
 
 /* CodeMirror-backed diff panes */
@@ -324,7 +324,7 @@
 }
 .cm-gutterElement.svn-diff-add,
 .cm-gutterElement.svn-diff-del {
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-cm-sign .cm-gutterElement {
   padding: 0 4px;
@@ -335,17 +335,17 @@
   height: 18px;
   line-height: 18px;
   padding: 0 12px 0 6px;
-  color: var(--nonu-text-muted);
-  background: color-mix(in srgb, var(--nonu-primary) 8%, transparent);
+  color: var(--uiui-text-muted);
+  background: color-mix(in srgb, var(--uiui-primary) 8%, transparent);
   cursor: pointer;
   font-style: italic;
 }
 .svn-cm-fold:hover {
-  color: var(--nonu-text);
+  color: var(--uiui-text);
 }
 .svn-editor-error {
-  color: var(--nonu-error, #f87171);
-  font-size: var(--nonu-text-md);
+  color: var(--uiui-error, #f87171);
+  font-size: var(--uiui-text-md);
 }
 
 /* Merge-conflict overlay (src/conflicts.ts) */
@@ -357,25 +357,25 @@
 }
 .svn-cm-wrap .cm-editor .cm-panels,
 .svn-cm-wrap .cm-editor .cm-panels-top {
-  background-color: var(--nonu-bg-secondary);
-  color: var(--nonu-text);
-  border-color: var(--nonu-border);
+  background-color: var(--uiui-bg-secondary);
+  color: var(--uiui-text);
+  border-color: var(--uiui-border);
 }
 .svn-conflict-bar {
-  background-color: var(--nonu-bg-secondary);
-  color: var(--nonu-text);
+  background-color: var(--uiui-bg-secondary);
+  color: var(--uiui-text);
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
-  font-size: var(--nonu-text-md);
-  font-family: var(--nonu-font-ui, inherit);
+  font-size: var(--uiui-text-md);
+  font-family: var(--uiui-font-ui, inherit);
 }
 .svn-conflict-info {
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-conflict-done {
-  color: var(--nonu-success, #4ade80);
+  color: var(--uiui-success, #4ade80);
   font-weight: 600;
 }
 .svn-conflict-spacer {
@@ -388,30 +388,30 @@
   min-height: 26px;
   padding: 2px 10px;
   box-sizing: border-box;
-  font-size: var(--nonu-text-sm);
-  font-family: var(--nonu-font-ui, inherit);
+  font-size: var(--uiui-text-sm);
+  font-family: var(--uiui-font-ui, inherit);
 }
 .svn-conflict-head {
-  background: color-mix(in srgb, var(--svn-mine) 14%, var(--nonu-bg));
+  background: color-mix(in srgb, var(--svn-mine) 14%, var(--uiui-bg));
   border-top: 1px solid color-mix(in srgb, var(--svn-mine) 45%, transparent);
 }
 .svn-conflict-raw-head {
-  background: var(--nonu-bg-secondary);
+  background: var(--uiui-bg-secondary);
 }
 .svn-conflict-sep {
-  background: color-mix(in srgb, var(--svn-theirs) 14%, var(--nonu-bg));
-  border-top: 1px dashed var(--nonu-border);
+  background: color-mix(in srgb, var(--svn-theirs) 14%, var(--uiui-bg));
+  border-top: 1px dashed var(--uiui-border);
 }
 .svn-conflict-base {
-  background: var(--nonu-bg-tertiary);
-  color: var(--nonu-text-faint);
+  background: var(--uiui-bg-tertiary);
+  color: var(--uiui-text-faint);
   font-style: italic;
 }
 .svn-conflict-tail {
   min-height: 0;
   height: 4px;
   padding: 0;
-  background: var(--nonu-bg-tertiary);
+  background: var(--uiui-bg-tertiary);
 }
 .svn-conflict-label {
   font-weight: 600;
@@ -423,17 +423,17 @@
   color: var(--svn-theirs);
 }
 .svn-conflict-label-raw {
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .cm-line.svn-conflict-base-line {
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-conflict-col.svn-conflict-base-col {
-  color: var(--nonu-text-muted);
-  background: color-mix(in srgb, var(--nonu-text-muted) 10%, transparent);
+  color: var(--uiui-text-muted);
+  background: color-mix(in srgb, var(--uiui-text-muted) 10%, transparent);
 }
 .svn-conflict-num-base {
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-conflict-col.svn-conflict-mine {
   color: var(--svn-mine);
@@ -450,30 +450,30 @@
   color: var(--svn-theirs);
 }
 .svn-conflict-marker {
-  background: color-mix(in srgb, var(--nonu-text-muted) 18%, transparent);
+  background: color-mix(in srgb, var(--uiui-text-muted) 18%, transparent);
 }
 .svn-conflict-word-mine {
   background: color-mix(in srgb, var(--svn-mine) 18%, transparent);
-  border-radius: 2px;
+  border-radius: var(--uiui-radius-xs);
 }
 .svn-conflict-word-theirs {
   background: color-mix(in srgb, var(--svn-theirs) 18%, transparent);
-  border-radius: 2px;
+  border-radius: var(--uiui-radius-xs);
 }
 .svn-conflict-mine-word {
   background: color-mix(in srgb, var(--svn-mine) 18%, transparent);
-  border-radius: 2px;
+  border-radius: var(--uiui-radius-xs);
 }
 .svn-conflict-theirs-word {
   background: color-mix(in srgb, var(--svn-theirs) 18%, transparent);
-  border-radius: 2px;
+  border-radius: var(--uiui-radius-xs);
 }
 .svn-conflict-nav {
   padding: 1px 6px;
 }
 .svn-conflict-split {
-  border: 1px solid var(--nonu-border);
-  border-radius: 4px;
+  border: 1px solid var(--uiui-border);
+  border-radius: var(--uiui-radius-sm);
   overflow: hidden;
 }
 .svn-conflict-num-split {
@@ -509,26 +509,26 @@
   margin-bottom: 2px;
   padding: 0 6px;
   box-sizing: border-box;
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
   font-weight: 600;
-  font-family: var(--nonu-font-ui, inherit);
+  font-family: var(--uiui-font-ui, inherit);
   white-space: nowrap;
-  border-bottom: 1px solid var(--nonu-border);
+  border-bottom: 1px solid var(--uiui-border);
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
 .svn-conflict-col + .svn-conflict-col {
-  border-left: 1px solid var(--nonu-border);
+  border-left: 1px solid var(--uiui-border);
 }
 .svn-conflict-split-line {
   min-height: 18px;
   line-height: 18px;
   padding: 0 12px 0 6px;
   white-space: pre;
-  font-family: var(--nonu-font-mono, monospace);
-  font-size: var(--nonu-text-md);
+  font-family: var(--uiui-font-mono, monospace);
+  font-size: var(--uiui-text-md);
 }
 .svn-conflict-split-empty {
-  color: var(--nonu-text-faint);
+  color: var(--uiui-text-faint);
   font-style: italic;
 }
 

@@ -1,0 +1,12 @@
+.svn-update-status {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--uiui-text-sm);
+  color: var(--uiui-text-muted);
+  -webkit-app-region: no-drag;
+}
+
+.svn-update-status .uiui-progress-bar {
+  width: 120px;
+}

@@ -1,6 +1,6 @@
 .svn-file-change-indicator {
   display: inline-block;
-  font-size: var(--nonu-icon-md);
+  font-size: var(--uiui-icon-md);
   line-height: 1;
 }
 .svn-file-change-glyph {
@@ -9,21 +9,21 @@
   height: 1em;
 }
 .svn-file-change-indicator--added {
-  color: var(--nonu-success);
+  color: var(--uiui-success);
 }
 .svn-file-change-indicator--deleted,
 .svn-file-change-indicator--conflicted {
-  color: var(--nonu-error);
+  color: var(--uiui-error);
 }
 .svn-file-change-indicator--modified {
-  color: var(--nonu-warning);
+  color: var(--uiui-warning);
 }
 .svn-file-change-indicator--merged {
-  color: var(--nonu-primary);
+  color: var(--uiui-primary);
 }
 .svn-file-change-indicator--muted {
-  color: var(--nonu-text-faint);
+  color: var(--uiui-text-faint);
 }
 .svn-file-change-indicator--external {
-  color: var(--nonu-external, var(--nonu-info, var(--nonu-primary)));
+  color: var(--uiui-external, var(--uiui-info, var(--uiui-primary)));
 }

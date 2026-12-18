@@ -5,16 +5,17 @@ import {
 } from '@headless-tree/core';
 import { useTree } from '@headless-tree/react';
 import { t } from '@nonu/app/i18n';
+import { RequestCache, useWorkspaceStatus } from '@nonu/modules/workspace';
+import { parseSvnProplist, runSvn, type SvnProperty } from '@nonu/svn';
+import { useMemo, useRef, useState } from 'react';
 import {
   Button,
   ContextMenu,
   type ContextMenuItem,
+  UiuIcon,
+  useContextMenu,
   ViewHeader,
-} from '@nonu/components';
-import { useContextMenu } from '@nonu/hooks/useContextMenu';
-import { RequestCache, useWorkspaceStatus } from '@nonu/modules/workspace';
-import { parseSvnProplist, runSvn, type SvnProperty } from '@nonu/svn';
-import { useMemo, useRef, useState } from 'react';
+} from 'uiuiui';
 import { PropertiesDialog } from './PropertiesDialog.js';
 import './RepoBrowserTab.css';
 
@@ -134,7 +135,7 @@ function RepoBrowserTree({ cwd, url }: { cwd: string; url?: string }) {
             void tree.getItemInstance(ROOT).invalidateChildrenIds();
           }}
         >
-          <span className="material-symbols-outlined">refresh</span>
+          <UiuIcon name="refresh" />
         </Button>
       </ViewHeader>
       {error && <div className="svn-repo-error">{error}</div>}
@@ -156,13 +157,16 @@ function RepoBrowserTree({ cwd, url }: { cwd: string; url?: string }) {
                 });
               }}
             >
-              <span className="material-symbols-outlined svn-repo-icon">
-                {folder
-                  ? item.isExpanded()
-                    ? 'folder_open'
-                    : 'folder'
-                  : 'description'}
-              </span>
+              <UiuIcon
+                name={
+                  folder
+                    ? item.isExpanded()
+                      ? 'folder_open'
+                      : 'folder'
+                    : 'description'
+                }
+                className="svn-repo-icon"
+              />
               <span className="svn-repo-name">{item.getItemName()}</span>
               {item.isLoading() && <span className="svn-repo-loading">…</span>}
             </button>

@@ -1,14 +1,14 @@
 import { t } from '@nonu/app/i18n';
+import type { HostAdapter } from '@nonu/host/types';
+import type { OperationNotice } from '@nonu/svn';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Button,
   Splitter,
   StructuredListRow,
+  useResize,
   ViewHeader,
-} from '@nonu/components';
-import { useResize } from '@nonu/hooks';
-import type { HostAdapter } from '@nonu/host/types';
-import type { OperationNotice } from '@nonu/svn';
-import React, { useEffect, useState } from 'react';
+} from 'uiuiui';
 import {
   FileChangeIndicator,
   type FileChangeKind,
@@ -56,6 +56,7 @@ export function ReflogView({
   const [diff, setDiff] = useState<SnapshotDiff | null>(null);
   const [listWidth, setListWidth] = useState(30);
   const [filesHeight, setFilesHeight] = useState(180);
+  const detailRef = useRef<HTMLDivElement>(null);
   const resizeList = useResize({
     start: (event) => {
       const bounds = event.currentTarget.parentElement?.getBoundingClientRect();
@@ -157,9 +158,17 @@ export function ReflogView({
             </StructuredListRow>
           ))}
         </div>
-        <Splitter direction="h" onMouseDown={resizeList} />
+        <Splitter
+          direction="h"
+          onMouseDown={resizeList}
+          value={listWidth}
+          min={15}
+          max={60}
+          onChange={setListWidth}
+          step={2}
+        />
         {selected && (
-          <div className="reflog-detail">
+          <div className="reflog-detail" ref={detailRef}>
             <div className="reflog-detail-head">
               <span className="reflog-command">
                 <time className="reflog-when">{when(selected.time)}</time>
@@ -199,7 +208,16 @@ export function ReflogView({
                 </StructuredListRow>
               ))}
             </div>
-            <Splitter direction="v" onMouseDown={resizeFiles} />
+            <Splitter
+              direction="v"
+              onMouseDown={resizeFiles}
+              value={filesHeight}
+              min={FILES_MIN_HEIGHT}
+              max={() =>
+                (detailRef.current?.getBoundingClientRect().height ?? 0) - 160
+              }
+              onChange={setFilesHeight}
+            />
             <div className="reflog-diff">
               <DiffPanel
                 path={selectedPath}

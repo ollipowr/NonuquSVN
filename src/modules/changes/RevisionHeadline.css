@@ -5,7 +5,7 @@
 }
 .svn-diff-pane-head--pair .svn-rev-arrow {
   flex: 0 0 auto;
-  color: var(--nonu-text-faint);
+  color: var(--uiui-text-faint);
 }
 .svn-rev-headline {
   display: inline-flex;
@@ -15,11 +15,11 @@
 }
 .svn-rev-headline .svn-rev-number {
   flex: 0 0 auto;
-  color: var(--nonu-text);
+  color: var(--uiui-text);
 }
 .svn-rev-headline .svn-rev-meta {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-family: var(--nonu-font-ui, inherit);
+  font-family: var(--uiui-font-ui, inherit);
 }

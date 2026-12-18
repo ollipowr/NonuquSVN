@@ -1,11 +1,10 @@
 import { t } from '@nonu/app/i18n';
-import { Button } from '@nonu/components/ui/Button';
-import { TextInput } from '@nonu/components/ui/TextInput';
 import type {
   NonuquProject,
   RepositoryWorkspace,
 } from '@nonu/modules/projects/projects';
 import React, { useState } from 'react';
+import { Button, TextInput, UiuIcon } from 'uiuiui';
 import { StatusBadges } from './StatusBadges.js';
 import { type Badges, summarize } from './startModel.js';
 
@@ -60,9 +59,7 @@ export function ProjectGroup({
           aria-expanded={expanded}
           onClick={onToggle}
         >
-          <span className="material-symbols-outlined">
-            {expanded ? 'expand_more' : 'chevron_right'}
-          </span>
+          <UiuIcon name={expanded ? 'expand_more' : 'chevron_right'} />
           <span className="svn-home-initial">
             {project.name.slice(0, 1).toLocaleUpperCase()}
           </span>
@@ -115,7 +112,7 @@ export function ProjectGroup({
           aria-label={t('homeProjectMenu') as string}
           onClick={onProjectMenu}
         >
-          <span className="material-symbols-outlined">more_horiz</span>
+          <UiuIcon name="more_horiz" />
         </Button>
       </div>
       {expanded && (

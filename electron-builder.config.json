@@ -48,5 +48,5 @@
     "createStartMenuShortcut": true,
     "shortcutName": "NonuquSVN",
     "include": "build-resources/installer.nsh"
-  },
+  }
 }

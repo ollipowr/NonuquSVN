@@ -1,6 +1,6 @@
 import { t } from '@nonu/app/i18n';
-import { Spinner } from '@nonu/components';
 import type { ComponentProps } from 'react';
+import { Spinner } from 'uiuiui';
 
 import { ChangesList } from './ChangesList.js';
 import { BulkToolbar, ListToolbar } from './ChangesToolbar.js';

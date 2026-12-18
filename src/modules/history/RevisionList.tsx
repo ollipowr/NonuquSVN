@@ -1,13 +1,13 @@
 import { t } from '@nonu/app/i18n';
+import { FileChangeIndicator, FileFilter } from '@nonu/modules/changes';
+import type { SvnLogEntry } from '@nonu/svn';
+import { useMemo, useRef, useState } from 'react';
 import {
   Splitter,
   StructuredListRow,
   useListSelection,
-} from '@nonu/components';
-import { useResize } from '@nonu/hooks';
-import { FileChangeIndicator, FileFilter } from '@nonu/modules/changes';
-import type { SvnLogEntry } from '@nonu/svn';
-import { useMemo, useRef, useState } from 'react';
+  useResize,
+} from 'uiuiui';
 
 import { actionInfo } from './LogView.js';
 
@@ -88,6 +88,7 @@ export function RevisionList({
   });
 
   const [detailHeight, setDetailHeight] = useState(DETAIL_DEFAULT_HEIGHT);
+  const paneRef = useRef<HTMLDivElement>(null);
   const startDetailDrag = useResize({
     start: (event) => {
       const pane = event.currentTarget.closest('.svn-log-left-pane');
@@ -104,7 +105,10 @@ export function RevisionList({
   });
 
   return (
-    <div className={showDetail ? 'svn-log-left-pane' : 'svn-revision-list'}>
+    <div
+      ref={paneRef}
+      className={showDetail ? 'svn-log-left-pane' : 'svn-revision-list'}
+    >
       <div
         className={showDetail ? 'svn-log-list-pane' : 'svn-revision-list-pane'}
       >
@@ -204,6 +208,13 @@ export function RevisionList({
           <Splitter
             direction="v"
             onMouseDown={startDetailDrag}
+            value={detailHeight}
+            min={DETAIL_MIN_HEIGHT}
+            max={() =>
+              (paneRef.current?.getBoundingClientRect().height ?? 0) - 120
+            }
+            onChange={setDetailHeight}
+            reverse
             variant="ghost"
           />
           <article className="svn-log-detail" style={{ height: detailHeight }}>

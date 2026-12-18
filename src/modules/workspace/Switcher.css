@@ -14,16 +14,16 @@
   min-width: 21px;
   height: 20px;
   padding: 0 5px;
-  border-radius: 10px;
-  font-size: var(--nonu-text-xs);
+  border-radius: var(--uiui-radius-lg);
+  font-size: var(--uiui-text-xs);
   font-weight: 700;
 }
 
 .svn-workspace-change-badge {
-  background: var(--nonu-bg-hover);
-  color: var(--nonu-text);
+  background: var(--uiui-bg-hover);
+  color: var(--uiui-text);
 }
 
 .svn-workspace-update-badge {
-  color: var(--nonu-primary);
+  color: var(--uiui-primary);
 }

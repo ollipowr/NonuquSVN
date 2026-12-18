@@ -32,9 +32,8 @@ export default defineConfig({
   renderer: {
     root: path.resolve(__dirname, 'electron'),
     resolve: {
-      alias: {
-        '@nonu': path.resolve(__dirname, 'src'),
-      },
+      dedupe: ['react', 'react-dom'],
+      alias: [{ find: '@nonu', replacement: path.resolve(__dirname, 'src') }],
     },
     build: {
       outDir: path.resolve(__dirname, 'dist-electron/renderer'),

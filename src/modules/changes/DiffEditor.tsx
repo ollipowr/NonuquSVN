@@ -1,6 +1,5 @@
 import { t } from '@nonu/app/i18n';
-import { ContextMenu, type ContextMenuItem, Splitter } from '@nonu/components';
-import { useDiffSplit } from '@nonu/hooks/useDiffSplit';
+import { useDiffSplit } from '@nonu/modules/changes/useDiffSplit';
 import React, {
   useCallback,
   useEffect,
@@ -9,6 +8,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { ContextMenu, type ContextMenuItem, Splitter } from 'uiuiui';
 import { nextChangeIndex } from './diffNavigation.js';
 import './DiffEditor.css';
 import {
@@ -424,29 +424,29 @@ function diffField(
 const theme = EditorView.theme({
   '&': {
     height: '100%',
-    backgroundColor: 'var(--nonu-bg)',
-    color: 'var(--nonu-text)',
-    fontSize: 'var(--nonu-text-md)',
+    backgroundColor: 'var(--uiui-bg)',
+    color: 'var(--uiui-text)',
+    fontSize: 'var(--uiui-text-md)',
     fontVariantLigatures: 'none',
   },
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': {
-    fontFamily: 'var(--nonu-font-mono, monospace)',
+    fontFamily: 'var(--uiui-font-mono, monospace)',
     lineHeight: '18px',
   },
   // Disable ligatures: programming fonts would merge `===` into one glyph.
-  '.cm-content': { padding: '4px 0', caretColor: 'var(--nonu-text)' },
+  '.cm-content': { padding: '4px 0', caretColor: 'var(--uiui-text)' },
   '.cm-line': { padding: '0 12px 0 6px', height: '18px' },
-  '.cm-cursor': { borderLeftColor: 'var(--nonu-text)' },
+  '.cm-cursor': { borderLeftColor: 'var(--uiui-text)' },
   '.cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground':
     {
-      background: 'color-mix(in srgb, var(--nonu-primary) 30%, transparent)',
+      background: 'color-mix(in srgb, var(--uiui-primary) 30%, transparent)',
     },
   // Opaque, so code scrolled horizontally passes under the gutter instead of through it.
   '.cm-gutters': {
-    backgroundColor: 'var(--nonu-bg)',
+    backgroundColor: 'var(--uiui-bg)',
     border: 'none',
-    color: 'var(--nonu-text-faint)',
+    color: 'var(--uiui-text-faint)',
   },
   '.cm-gutterElement': {
     padding: '0 8px 0 4px',
@@ -1140,7 +1140,7 @@ export const EditableDiff = React.forwardRef<EditableDiffHandle, Props>(
               }}
             />
           </div>
-          <Splitter direction="h" onMouseDown={split.onMouseDown} />
+          <Splitter direction="h" {...split.splitter} />
           <div className="svn-split-pane svn-cm-wrap">
             {headers && <DiffPaneHead info={headers.new} />}
             {main}

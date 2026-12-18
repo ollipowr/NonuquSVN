@@ -3,8 +3,8 @@
   flex-direction: column;
   gap: 6px;
   padding: 8px 12px;
-  border-top: 1px solid var(--nonu-border);
-  background: var(--nonu-bg-secondary);
+  border-top: 1px solid var(--uiui-border);
+  background: var(--uiui-bg-secondary);
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -29,13 +29,13 @@
 @keyframes svn-magic-glow {
   0%,
   100% {
-    border-color: var(--nonu-border);
+    border-color: var(--uiui-border);
   }
   50% {
-    border-color: var(--nonu-primary);
+    border-color: var(--uiui-primary);
   }
 }
-.svn-commit .svn-input {
+.svn-commit .uiui-input {
   flex: 1;
   resize: none;
   padding: 6px 8px;

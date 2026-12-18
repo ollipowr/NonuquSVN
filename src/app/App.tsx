@@ -1,12 +1,3 @@
-import {
-  ActivityBar,
-  ContextMenu,
-  type ContextMenuItem,
-  OutputDock,
-  useNavExpanded,
-  useOutputToggleAction,
-} from '@nonu/components';
-import { Button } from '@nonu/components/ui/Button';
 import type { ShellRequest } from '@nonu/host/shellRequest';
 import type { HostAdapter, HostStorage } from '@nonu/host/types';
 import { ProjectLogView } from '@nonu/modules/history/ProjectLogView';
@@ -41,42 +32,37 @@ import {
   useWorkspaceStatusVersion,
 } from '@nonu/modules/workspace/workspaceStore';
 import { detectSvnRepo } from '@nonu/svn';
-import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import React, {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
+import {
+  ActivityBar,
+  Button,
+  ContextMenu,
+  type ContextMenuItem,
+  type Labels,
+  LabelsProvider,
+  OutputDock,
+  ProgressBar,
+  resolveThemeId,
+  ThemeProvider,
+  Toast,
+  type ToastNotice,
+  UiuIcon,
+  useNavExpanded,
+  useOutputToggleAction,
+} from 'uiuiui';
+import { globalStorage, NAV_EXPANDED_KEY } from './globalStorage';
+import { outputDockProps } from './outputDock';
+import { THEME_GROUPS, THEMES } from './themes';
+import { useAppUpdate } from './useAppUpdate';
+import './AppUpdate.css';
+import './shell.css';
 import { getLocale, subscribeLocale, t } from './i18n';
-
-const THEMES = [
-  { id: 'dark', name: 'Dark' },
-  { id: 'light', name: 'Light' },
-  { id: 'frozen-dark', name: 'Frozen Dark' },
-  { id: 'olive', name: 'Olive' },
-  { id: 'solarized-warm', name: 'Solarized Warm' },
-  { id: 'milk-coffee', name: 'Milk Coffee' },
-  { id: 'dark-coffee', name: 'Dark Coffee' },
-  { id: 'dune', name: 'Sandworm' },
-  { id: 'lotr', name: 'The Fellowship' },
-  { id: 'turtle-svn', name: 'TurtleSVN' },
-  { id: 'matrix', name: 'Digital Rain' },
-  { id: 'matcha', name: 'Matcha' },
-] as const;
-
-/** Theme ids grouped by base brightness for the palette submenu. */
-const THEME_GROUPS: { label: () => string; ids: string[] }[] = [
-  {
-    label: () => t('themeGroupLight'),
-    ids: [
-      'light',
-      'solarized-warm',
-      'milk-coffee',
-      'dune',
-      'turtle-svn',
-      'matcha',
-    ],
-  },
-  {
-    label: () => t('themeGroupDark'),
-    ids: ['dark', 'frozen-dark', 'olive', 'dark-coffee', 'lotr', 'matrix'],
-  },
-];
 
 const THEME_RECENT_KEY = 'svn.standalone.themeRecent';
 const RECENT_LIMIT = 3;
@@ -108,31 +94,9 @@ function themeMenuItems(
 
 const THEME_KEY = 'svn.standalone.theme';
 
-/** Persisted ids of removed/renamed themes fall back to dark. */
-const validTheme = (id: string | undefined): string =>
-  THEMES.some((t) => t.id === id) ? id! : 'dark';
-
-/** Black or white text, whichever contrasts more with a #rrggbb background (WCAG relative luminance). */
-function onColor(hex: string): string {
-  const m = /^#([0-9a-f]{6})$/i.exec(hex);
-  if (!m) return '#fff';
-  const [r, g, b] = [0, 2, 4].map((i) => {
-    const c = parseInt(m[1].slice(i, i + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#000' : '#fff';
-}
-
-function applyTheme(id: string) {
-  document.documentElement.setAttribute('data-theme', id);
-  // Tint the native min/max/close overlay to match the theme's title bar.
-  const css = getComputedStyle(document.documentElement);
-  const color = css.getPropertyValue('--nonu-bg-secondary').trim();
-  const symbolColor = css.getPropertyValue('--nonu-text-muted').trim();
-  document.documentElement.style.setProperty(
-    '--nonu-on-primary',
-    onColor(css.getPropertyValue('--nonu-primary').trim()),
-  );
+function tintTitleBar(css: CSSStyleDeclaration) {
+  const color = css.getPropertyValue('--uiui-bg-secondary').trim();
+  const symbolColor = css.getPropertyValue('--uiui-text-muted').trim();
   // Empty when the theme stylesheet isn't active yet; Electron rejects that.
   if (!color || !symbolColor) return;
   void window.svnHost.setTitleBarTheme(color, symbolColor);
@@ -189,17 +153,34 @@ function TitleBar({
   menus,
   storage,
   title,
+  update,
 }: {
   menus: MenuDef[];
   storage: HostStorage;
   title: string;
+  update: ReturnType<typeof useAppUpdate>;
 }) {
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
-  const nav = useNavExpanded(storage);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const nav = useNavExpanded(globalStorage(storage), NAV_EXPANDED_KEY);
   const items = menus.map<ContextMenuItem>((m) => ({
     label: m.label,
     submenu: m.items.map(toContextItem),
   }));
+  const toast = useMemo<ToastNotice>(
+    () =>
+      update.state.status === 'ready'
+        ? {
+            kind: 'success',
+            text: `${t('updateReady') as string}: ${update.state.version}`,
+            action: {
+              label: t('updateInstallNow') as string,
+              onClick: update.install,
+            },
+          }
+        : null,
+    [update.state, update.install],
+  );
 
   return (
     <div className="svn-titlebar">
@@ -209,17 +190,16 @@ function TitleBar({
         <Button
           variant="ghost"
           iconOnly
+          ref={menuButton}
           active={menu !== null}
           aria-label={t('appMenu') as string}
           aria-expanded={menu !== null}
-          onClick={(e) => {
-            const r = e.currentTarget.getBoundingClientRect();
-            setMenu({ x: r.left, y: r.bottom + 4 });
+          onClick={() => {
+            const r = menuButton.current?.getBoundingClientRect();
+            if (r) setMenu({ x: r.left, y: r.bottom + 4 });
           }}
         >
-          <span className="material-symbols-outlined" aria-hidden="true">
-            menu
-          </span>
+          <UiuIcon name="menu" />
         </Button>
         <Button
           variant="ghost"
@@ -229,26 +209,42 @@ function TitleBar({
           title={t(nav.expanded ? 'navCollapse' : 'navExpand') as string}
           onClick={nav.toggle}
         >
-          <span className="material-symbols-outlined" aria-hidden="true">
-            {nav.expanded ? 'left_panel_close' : 'left_panel_open'}
-          </span>
+          <UiuIcon
+            name={nav.expanded ? 'left_panel_close' : 'left_panel_open'}
+          />
         </Button>
       </div>
+      {update.state.status === 'downloading' && (
+        <span className="svn-update-status" role="status">
+          {t('updateDownloading') as string}{' '}
+          {Math.round(update.state.progress * 100)}%
+          <ProgressBar active />
+        </span>
+      )}
+      {update.state.status === 'ready' && (
+        <Button variant="primary" size="sm" onClick={update.install}>
+          {t('updateInstall') as string}
+        </Button>
+      )}
       {nav.error && <span role="alert">{nav.error}</span>}
       {menu && (
-        <ContextMenu {...menu} items={items} onClose={() => setMenu(null)} />
+        <ContextMenu
+          {...menu}
+          items={items}
+          anchor={menuButton}
+          onClose={() => setMenu(null)}
+        />
+      )}
+      {update.toastOpen && (
+        <Toast
+          notice={toast}
+          onDismiss={update.dismissToast}
+          onErrorClick={() => {}}
+        />
       )}
     </div>
   );
 }
-
-// Apply persisted theme before first render to avoid flash
-(function initTheme() {
-  const stored = window.svnHost.storageGetGlobal(THEME_KEY) as
-    | string
-    | undefined;
-  applyTheme(validTheme(stored));
-})();
 
 function HomeShell({
   host,
@@ -282,20 +278,21 @@ function HomeShell({
       (c) => c.status !== 'ignored',
     ).length ?? 0;
 
+  const projectStore = loadProjectStore(host.storage);
+  const projectName = projectStore.projects.find(
+    (p) => p.id === projectStore.activeProjectId,
+  )?.name;
+
   return (
     <div className="svn-standalone-home-shell">
       <ActivityBar
-        storage={host.storage}
-        projectName={
-          loadProjectStore(host.storage).projects.find(
-            (p) => p.id === loadProjectStore(host.storage).activeProjectId,
-          )?.name
-        }
-        branchName={loadProjectStore(host.storage)
-          .workspaces.find((w) => w.localPath === host.workspacePath)
-          ?.svnUrl.replace(/\/+$/, '')
-          .split('/')
-          .pop()}
+        storage={globalStorage(host.storage)}
+        storageKey={NAV_EXPANDED_KEY}
+        groupHeadings={{
+          projects:
+            (t('navProject') as string) +
+            (projectName ? ' - ' + projectName : ''),
+        }}
         views={buildNavViews({
           hasWorkspace,
           changesCount,
@@ -327,7 +324,7 @@ function HomeShell({
       <div className="svn-standalone-home-content" hidden={settingsOpen}>
         <div className="svn-standalone-home-column">
           {children}
-          <OutputDock storage={host.storage} />
+          <OutputDock storage={host.storage} {...outputDockProps} />
         </div>
       </div>
       {settingsOpen && (
@@ -345,7 +342,73 @@ function HomeShell({
 }
 
 export function App({ adapter }: { adapter: HostAdapter }) {
+  const locale = useSyncExternalStore(subscribeLocale, getLocale);
+  const labels = useMemo<Labels>(
+    () => ({
+      cancel: t('cancel'),
+      copy: t('copy'),
+      clearOutput: t('clearOutput') as string,
+      noOutput: t('noOutput') as string,
+      output: t('output') as string,
+      loading: t('loading'),
+      moreActions: t('moreActions'),
+      close: t('close'),
+    }),
+    [locale],
+  );
+  const [theme, setTheme] = useState(() =>
+    resolveThemeId(
+      window.svnHost.storageGetGlobal(THEME_KEY) as string | undefined,
+      THEMES,
+    ),
+  );
+  const [recentThemes, setRecentThemes] = useState<string[]>(() => {
+    const stored = window.svnHost.storageGetGlobal(THEME_RECENT_KEY);
+    return Array.isArray(stored)
+      ? stored
+          .filter((id) => THEMES.some((t) => t.id === id))
+          .slice(0, RECENT_LIMIT)
+      : [];
+  });
+  useEffect(() => {
+    void window.svnHost.storageSetGlobal(THEME_KEY, theme);
+  }, [theme]);
+  const selectTheme = (id: string) => {
+    setTheme(id);
+    const next = [id, ...recentThemes.filter((r) => r !== id)].slice(
+      0,
+      RECENT_LIMIT,
+    );
+    setRecentThemes(next);
+    void window.svnHost.storageSetGlobal(THEME_RECENT_KEY, next);
+  };
+  return (
+    <LabelsProvider labels={labels}>
+      <ThemeProvider themes={THEMES} themeId={theme} onApplied={tintTitleBar}>
+        <AppContent
+          adapter={adapter}
+          theme={theme}
+          recentThemes={recentThemes}
+          selectTheme={selectTheme}
+        />
+      </ThemeProvider>
+    </LabelsProvider>
+  );
+}
+
+function AppContent({
+  adapter,
+  theme,
+  recentThemes,
+  selectTheme,
+}: {
+  adapter: HostAdapter;
+  theme: string;
+  recentThemes: string[];
+  selectTheme: (id: string) => void;
+}) {
   useSyncExternalStore(subscribeLocale, getLocale);
+  const update = useAppUpdate();
   const [singleProject, setSingleProject] = useState(
     () => loadSettings(adapter.storage).singleProject,
   );
@@ -390,35 +453,6 @@ export function App({ adapter }: { adapter: HostAdapter }) {
     view: WorkspaceViewId;
     mergeMessage?: string;
   }>();
-  const [theme, setThemeState] = useState<string>(() => {
-    const stored = window.svnHost.storageGetGlobal(THEME_KEY) as
-      | string
-      | undefined;
-    return validTheme(stored);
-  });
-  const [recentThemes, setRecentThemes] = useState<string[]>(() => {
-    const stored = window.svnHost.storageGetGlobal(THEME_RECENT_KEY);
-    return Array.isArray(stored)
-      ? stored
-          .filter((id) => THEMES.some((t) => t.id === id))
-          .slice(0, RECENT_LIMIT)
-      : [];
-  });
-
-  useEffect(() => {
-    applyTheme(theme);
-    void window.svnHost.storageSetGlobal(THEME_KEY, theme);
-  }, [theme]);
-
-  const selectTheme = (id: string) => {
-    setThemeState(id);
-    const next = [id, ...recentThemes.filter((r) => r !== id)].slice(
-      0,
-      RECENT_LIMIT,
-    );
-    setRecentThemes(next);
-    void window.svnHost.storageSetGlobal(THEME_RECENT_KEY, next);
-  };
   const workspaceThemeItems = themeMenuItems(theme, recentThemes, selectTheme);
 
   const handleChrome = React.useCallback((nextChrome: WorkspaceChrome) => {
@@ -705,7 +739,12 @@ export function App({ adapter }: { adapter: HostAdapter }) {
   if (!workspacePath || showHome) {
     return (
       <>
-        <TitleBar menus={menus} storage={adapter.storage} title={titleText} />
+        <TitleBar
+          menus={menus}
+          storage={adapter.storage}
+          title={titleText}
+          update={update}
+        />
         {navigationError && <div role="alert">{navigationError}</div>}
         {workspacePath ? (
           <WorkspaceBar
@@ -779,7 +818,12 @@ export function App({ adapter }: { adapter: HostAdapter }) {
 
   return (
     <div className="svn-standalone-shell">
-      <TitleBar menus={menus} storage={adapter.storage} title={titleText} />
+      <TitleBar
+        menus={menus}
+        storage={adapter.storage}
+        title={titleText}
+        update={update}
+      />
       {navigationError && <div role="alert">{navigationError}</div>}
       <WorkspaceBar
         workspace={workspacePath}

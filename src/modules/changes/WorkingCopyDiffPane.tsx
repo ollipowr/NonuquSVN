@@ -1,7 +1,7 @@
 import { t } from '@nonu/app/i18n';
-import { Button, SplitButton } from '@nonu/components';
 import type { SvnChange, SvnLogEntry } from '@nonu/svn';
 import type { RefObject } from 'react';
+import { Button, SplitButton, UiuIcon } from 'uiuiui';
 
 import type { EditableDiffState } from './DiffEditor.js';
 import { DiffPanel, type DiffPanelHandle } from './DiffPanel.js';
@@ -93,7 +93,7 @@ export function WorkingCopyDiffPane({
             {activeChange?.status === 'conflicted' && (
               <Button
                 variant="mode"
-                className="svn-edit-btn svn-resolve-btn"
+                className="uiui-edit-btn svn-resolve-btn"
                 title={
                   editState.dirty
                     ? (t('saveBeforeResolve') as string)
@@ -102,8 +102,7 @@ export function WorkingCopyDiffPane({
                 disabled={editState.dirty || editState.saving}
                 onClick={() => activeChange && onResolveAny(activeChange)}
               >
-                <span className="material-symbols-outlined">check_circle</span>{' '}
-                {t('ctxResolve') as string}
+                <UiuIcon name="check_circle" /> {t('ctxResolve') as string}
               </Button>
             )}
             {activeFormatterRule && (
@@ -135,25 +134,23 @@ export function WorkingCopyDiffPane({
             {!activeFormatterRule && editState.dirty && (
               <Button
                 variant="mode"
-                className="svn-edit-btn"
+                className="uiui-edit-btn"
                 title={`${t('save') as string} (Ctrl+S)`}
                 disabled={editState.saving || editState.externalChanged}
                 onClick={() => void diffRef.current?.save()}
               >
-                <span className="material-symbols-outlined">save</span>{' '}
-                {t('save') as string}
+                <UiuIcon name="save" /> {t('save') as string}
               </Button>
             )}
             {editState.dirty && (
               <Button
                 variant="mode"
-                className="svn-edit-btn"
+                className="uiui-edit-btn"
                 title={t('discardEdits') as string}
                 disabled={editState.saving}
                 onClick={() => diffRef.current?.revert()}
               >
-                <span className="material-symbols-outlined">undo</span>{' '}
-                {t('discardEdits') as string}
+                <UiuIcon name="undo" /> {t('discardEdits') as string}
               </Button>
             )}
             {editState.externalChanged && (

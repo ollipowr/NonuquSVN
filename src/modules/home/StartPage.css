@@ -5,10 +5,10 @@
   background:
     radial-gradient(
       ellipse at 12% 0%,
-      color-mix(in srgb, var(--nonu-primary) 7%, transparent),
+      color-mix(in srgb, var(--uiui-primary) 7%, transparent),
       transparent 55%
     ),
-    var(--nonu-bg);
+    var(--uiui-bg);
 }
 .svn-home-content {
   width: min(900px, 100%);
@@ -20,12 +20,12 @@
 }
 .svn-home-intro h1 {
   margin: 0 0 6px;
-  font-size: var(--nonu-text-display);
+  font-size: var(--uiui-text-display);
   letter-spacing: -0.03em;
 }
 .svn-home-intro p {
   margin: 0 0 22px;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-home-actions {
   display: flex;
@@ -34,8 +34,8 @@
 }
 .svn-home-section-title {
   margin: 30px 0 4px;
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-sm);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-sm);
   font-weight: 600;
 }
 .svn-home button,
@@ -46,8 +46,8 @@
   flex: 1;
 }
 .svn-home-muted {
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-sm);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-sm);
   font-weight: 400;
 }
 .svn-home-head {
@@ -60,7 +60,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: var(--nonu-text-xl);
+  font-size: var(--uiui-text-xl);
   font-weight: 650;
   letter-spacing: -0.6px;
 }
@@ -68,17 +68,17 @@
   width: 30px;
   height: 30px;
   flex: none;
-  color: var(--nonu-bg);
+  color: var(--uiui-bg);
 }
 .svn-home-logo-tile {
-  fill: var(--nonu-primary);
+  fill: var(--uiui-primary);
 }
 .svn-home-brand-suffix {
-  color: var(--nonu-primary);
+  color: var(--uiui-primary);
   font-weight: 400;
 }
 .svn-home-error {
-  color: var(--nonu-error);
+  color: var(--uiui-error);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -89,10 +89,10 @@
   gap: 12px;
   padding: 14px 16px;
   margin-bottom: 12px;
-  border: 1px solid var(--nonu-border);
-  border-left: 3px solid var(--nonu-primary);
-  border-radius: 8px;
-  background: var(--nonu-bg-secondary);
+  border: 1px solid var(--uiui-border);
+  border-left: 3px solid var(--uiui-primary);
+  border-radius: var(--uiui-radius-lg);
+  background: var(--uiui-bg-secondary);
 }
 .svn-home-resume-text {
   display: flex;
@@ -101,21 +101,21 @@
   min-width: 0;
 }
 .svn-home-label {
-  font-size: var(--nonu-text-xs);
+  font-size: var(--uiui-text-xs);
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-home-resume strong {
-  font-size: var(--nonu-text-lg);
+  font-size: var(--uiui-text-lg);
   font-weight: 600;
 }
 
 .svn-home-project {
   margin-top: 14px;
-  border: 1px solid var(--nonu-border);
-  border-radius: 8px;
-  background: var(--nonu-bg-secondary);
+  border: 1px solid var(--uiui-border);
+  border-radius: var(--uiui-radius-lg);
+  background: var(--uiui-bg-secondary);
   overflow: hidden;
 }
 .svn-home-project-head {
@@ -131,7 +131,7 @@
   border: 0;
   padding: 0;
   background: transparent;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
   cursor: pointer;
 }
 .svn-home-initial {
@@ -139,21 +139,21 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: 6px;
-  background: var(--nonu-bg-tertiary);
-  color: var(--nonu-primary);
+  border-radius: var(--uiui-radius-md);
+  background: var(--uiui-bg-tertiary);
+  color: var(--uiui-primary);
   font-weight: 650;
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
 }
 .svn-home-project-name {
-  font-size: var(--nonu-text-base);
+  font-size: var(--uiui-text-base);
   font-weight: 600;
 }
-.svn-input.svn-home-rename {
+.uiui-input.svn-home-rename {
   padding: 3px 8px;
-  border-color: var(--nonu-primary);
-  border-radius: 6px;
-  background: var(--nonu-bg);
+  border-color: var(--uiui-primary);
+  border-radius: var(--uiui-radius-md);
+  background: var(--uiui-bg);
 }
 .svn-home-iconbtn {
   display: grid;
@@ -161,14 +161,14 @@
   width: 28px;
   height: 28px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--uiui-radius-md);
   background: transparent;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
   cursor: pointer;
 }
 .svn-home-iconbtn:hover {
-  background: var(--nonu-bg-hover);
-  color: var(--nonu-text);
+  background: var(--uiui-bg-hover);
+  color: var(--uiui-text);
 }
 .svn-home-summary {
   display: flex;
@@ -176,7 +176,7 @@
 }
 
 .svn-home-rows {
-  border-top: 1px solid var(--nonu-border);
+  border-top: 1px solid var(--uiui-border);
 }
 .svn-home-row {
   display: flex;
@@ -185,9 +185,9 @@
   width: 100%;
   padding: 8px 14px 8px 44px;
   border: 0;
-  border-bottom: 1px solid var(--nonu-border);
+  border-bottom: 1px solid var(--uiui-border);
   background: transparent;
-  color: var(--nonu-text);
+  color: var(--uiui-text);
   text-align: left;
   cursor: pointer;
 }
@@ -195,25 +195,25 @@
   border-bottom: 0;
 }
 .svn-home-row:hover:not(:disabled) {
-  background: var(--nonu-bg-hover);
+  background: var(--uiui-bg-hover);
 }
 .svn-home-row:disabled {
   opacity: 0.55;
   cursor: default;
 }
 .svn-home-row--current {
-  background: color-mix(in srgb, var(--nonu-primary) 9%, transparent);
+  background: color-mix(in srgb, var(--uiui-primary) 9%, transparent);
 }
 .svn-home-kind {
   width: 52px;
   padding: 1px 0;
-  border: 1px solid var(--nonu-border);
-  border-radius: 4px;
-  font-size: var(--nonu-text-xs);
+  border: 1px solid var(--uiui-border);
+  border-radius: var(--uiui-radius-sm);
+  font-size: var(--uiui-text-xs);
   letter-spacing: 0.5px;
   text-align: center;
   text-transform: uppercase;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-home-kind:empty {
   visibility: hidden;
@@ -229,56 +229,56 @@
 .svn-home-rev {
   min-width: 56px;
   text-align: right;
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
   font-variant-numeric: tabular-nums;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-home-more {
   width: 100%;
   padding: 8px 14px 8px 44px;
   border: 0;
-  border-top: 1px solid var(--nonu-border);
+  border-top: 1px solid var(--uiui-border);
   background: transparent;
-  color: var(--nonu-primary);
-  font-size: var(--nonu-text-sm);
+  color: var(--uiui-primary);
+  font-size: var(--uiui-text-sm);
   text-align: left;
   cursor: pointer;
 }
 
 .svn-home-badge {
   padding: 0 8px;
-  border-radius: 10px;
-  font-size: var(--nonu-text-sm);
+  border-radius: var(--uiui-radius-lg);
+  font-size: var(--uiui-text-sm);
   white-space: nowrap;
 }
 .svn-home-badge--dirty {
-  color: var(--nonu-warning);
-  background: color-mix(in srgb, var(--nonu-warning) 14%, transparent);
+  color: var(--uiui-warning);
+  background: color-mix(in srgb, var(--uiui-warning) 14%, transparent);
 }
 .svn-home-badge--update {
-  color: var(--nonu-primary);
-  background: color-mix(in srgb, var(--nonu-primary) 14%, transparent);
+  color: var(--uiui-primary);
+  background: color-mix(in srgb, var(--uiui-primary) 14%, transparent);
 }
 .svn-home-badge--error {
-  color: var(--nonu-error);
-  background: color-mix(in srgb, var(--nonu-error) 14%, transparent);
+  color: var(--uiui-error);
+  background: color-mix(in srgb, var(--uiui-error) 14%, transparent);
 }
 .svn-home-badge--ok {
-  color: var(--nonu-success);
+  color: var(--uiui-success);
 }
 
 .svn-home-empty {
   padding: 36px 28px;
-  border: 1px dashed var(--nonu-border);
-  border-radius: 10px;
+  border: 1px dashed var(--uiui-border);
+  border-radius: var(--uiui-radius-lg);
 }
 .svn-home-empty h2 {
   margin: 0 0 6px;
-  font-size: var(--nonu-text-lg);
+  font-size: var(--uiui-text-lg);
 }
 .svn-home-empty p {
   margin: 0 0 18px;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
   line-height: 1.6;
 }
 .svn-home-empty-actions {
@@ -291,15 +291,15 @@
   max-width: 600px;
   margin: 48px auto;
   padding: 28px;
-  border: 1px solid var(--nonu-border);
-  border-radius: 12px;
-  background: var(--nonu-bg-secondary);
+  border: 1px solid var(--uiui-border);
+  border-radius: var(--uiui-radius-lg);
+  background: var(--uiui-bg-secondary);
 }
 .svn-home-checkout .svn-standalone-form {
   max-width: none;
   gap: 16px;
 }
-.svn-home-checkout .svn-standalone-form .svn-input {
+.svn-home-checkout .svn-standalone-form .uiui-input {
   padding: 10px;
 }
 

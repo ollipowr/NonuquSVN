@@ -6,6 +6,7 @@
   "main": "dist-electron/main/electron/main.js",
   "type": "module",
   "scripts": {
+    "test": "vitest run",
     "build": "electron-vite build --config electron.vite.config.ts && node -e \"require('fs').copyFileSync('electron/package.json','dist-electron/main/electron/package.json')\"",
     "build:shell-extension": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-shell-extension.ps1",
     "check": "biome check .",
@@ -32,6 +33,7 @@
     "husky": "^9.1.7",
     "jsdom": "^26.1.0",
     "lint-staged": "^16.4.0",
+    "uiuiui": "npm:@ollipowr/uiuiui@^0.1.0",
     "playwright": "^1.64.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

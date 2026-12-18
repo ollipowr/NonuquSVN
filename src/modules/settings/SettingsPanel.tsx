@@ -1,16 +1,16 @@
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
   Button,
   ConfirmDialog,
   Select,
   Spinner,
   Switch,
-} from '@nonu/components';
-import { TextArea, TextInput } from '@nonu/components/ui/TextInput';
-import React, { createContext, useContext, useEffect, useState } from 'react';
+  TextArea,
+  TextInput,
+  UiuIcon,
+} from 'uiuiui';
 import './SettingsPanel.css';
 import { type Locale, setLocale, t } from '@nonu/app/i18n';
-import { ViewHeader } from '@nonu/components';
-import { useConfirmation } from '@nonu/hooks';
 import type {
   HostAdapter,
   StorageCleanupId,
@@ -18,6 +18,7 @@ import type {
 } from '@nonu/host/types';
 import { listAiModels } from '@nonu/stores';
 import { scanFormatterRules } from '@nonu/utils';
+import { useConfirmation, ViewHeader } from 'uiuiui';
 import {
   applyFontScale,
   DEFAULT_SETTINGS,
@@ -178,7 +179,7 @@ export function SvnSettingsPanel({
                 setPage(n.id);
               }}
             >
-              <span className="material-symbols-outlined">{n.icon}</span>
+              <UiuIcon name={n.icon} />
               {t(n.label) as string}
             </button>
           ))}
@@ -510,7 +511,7 @@ export function SvnSettingsPanel({
                         disabled={scanning}
                         title={t('settingsFormatterScanTitle') as string}
                       >
-                        <span className="svn-btn-scan__label">
+                        <span className="uiui-btn-scan__label">
                           {scanning
                             ? (t('settingsFormatterScanning') as string)
                             : (t('settingsFormatterScan') as string)}

@@ -1,7 +1,7 @@
 import { t } from '@nonu/app/i18n';
-import { Button, StructuredListRow } from '@nonu/components';
 import type { SvnChange } from '@nonu/svn';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Button, StructuredListRow, UiuIcon } from 'uiuiui';
 import {
   FileChangeIndicator,
   type FileChangeKind,
@@ -275,14 +275,18 @@ export function ChangesList(props: ChangesListProps) {
                 props.onFolderContextMenu(event, entry.dir, entry.items)
               }
             >
-              <span className="material-symbols-outlined svn-folder-chevron">
-                {props.collapsedFolders.has(entry.dir)
-                  ? 'chevron_right'
-                  : 'expand_more'}
-              </span>
-              <span className="material-symbols-outlined svn-folder-icon">
-                {entry.dir === '.' ? 'folder_special' : 'folder'}
-              </span>
+              <UiuIcon
+                name={
+                  props.collapsedFolders.has(entry.dir)
+                    ? 'chevron_right'
+                    : 'expand_more'
+                }
+                className="svn-folder-chevron"
+              />
+              <UiuIcon
+                name={entry.dir === '.' ? 'folder_special' : 'folder'}
+                className="svn-folder-icon"
+              />
               <span className="svn-folder-name">
                 {entry.dir === '.' ? '(root)' : entry.dir}
               </span>
@@ -329,9 +333,10 @@ export function ChangesList(props: ChangesListProps) {
                 }
               />
             </span>
-            <span className="svn-file-icon material-symbols-outlined">
-              {getFileIcon(path, directorySet)}
-            </span>
+            <UiuIcon
+              name={getFileIcon(path, directorySet)}
+              className="svn-file-icon"
+            />
             <span className="svn-path" title={path}>
               {path === '.'
                 ? props.rootName
@@ -339,12 +344,11 @@ export function ChangesList(props: ChangesListProps) {
                   ? (path.split(/[\\/]/).pop() ?? path)
                   : path}
               {change.lockedByMe && (
-                <span
-                  className="material-symbols-outlined svn-lock-indicator"
+                <UiuIcon
+                  name="lock"
+                  className="svn-lock-indicator"
                   title={t('lockedByMeTitle') as string}
-                >
-                  lock
-                </span>
+                />
               )}
             </span>
             <span
@@ -374,9 +378,7 @@ export function ChangesList(props: ChangesListProps) {
                       props.onOpen(path);
                     }}
                   >
-                    <span className="material-symbols-outlined">
-                      open_in_new
-                    </span>
+                    <UiuIcon name="open_in_new" />
                   </Button>
                 )}
               </span>
@@ -390,7 +392,7 @@ export function ChangesList(props: ChangesListProps) {
                       props.onRevert(path);
                     }}
                   >
-                    <span className="material-symbols-outlined">undo</span>
+                    <UiuIcon name="undo" />
                   </Button>
                 )}
               </span>
@@ -408,9 +410,7 @@ export function ChangesList(props: ChangesListProps) {
                       props.onPreview(path);
                     }}
                   >
-                    <span className="material-symbols-outlined">
-                      visibility
-                    </span>
+                    <UiuIcon name="visibility" />
                   </Button>
                 )}
               </span>
@@ -424,9 +424,7 @@ export function ChangesList(props: ChangesListProps) {
                       props.onResolve(change);
                     }}
                   >
-                    <span className="material-symbols-outlined">
-                      check_circle
-                    </span>
+                    <UiuIcon name="check_circle" />
                   </Button>
                 )}
               </span>

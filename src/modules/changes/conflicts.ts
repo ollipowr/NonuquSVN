@@ -193,7 +193,7 @@ class BlockWidget extends WidgetType {
       run: (b: ConflictBlock) => void,
     ) => {
       const bt = document.createElement('button');
-      bt.className = `svn-conflict-btn ${cls}`;
+      bt.className = `uiui-conflict-btn ${cls}`;
       bt.textContent = text;
       bt.title = title;
       bt.addEventListener('mousedown', (e) => {
@@ -642,7 +642,7 @@ function conflictPanel(view: EditorView): Panel {
 
   const mk = (text: string, title: string, cls: string, run: () => void) => {
     const b = document.createElement('button');
-    b.className = `svn-conflict-btn ${cls}`;
+    b.className = `uiui-conflict-btn ${cls}`;
     b.textContent = text;
     b.title = title;
     b.addEventListener('mousedown', (e) => {

@@ -1,7 +1,7 @@
 import { t } from '@nonu/app/i18n';
-import type { ContextMenuItem } from '@nonu/components';
 import type { SvnChange } from '@nonu/svn';
 import type { Dispatch, RefObject, SetStateAction } from 'react';
+import type { ContextMenuItem } from 'uiuiui';
 
 import type { useFileActions } from './useFileActions.js';
 

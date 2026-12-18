@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer, webFrame } from 'electron';
+import type { AppUpdateState } from '../src/host/appUpdate';
 import type { ShellRequest } from '../src/host/shellRequest';
 import type {
   RestoreMode,
@@ -104,6 +105,13 @@ contextBridge.exposeInMainWorld('svnHost', {
   appAction: (action: 'quit' | 'reload' | 'devtools') => ipcRenderer.invoke('app-action', action),
   zoom: (delta: number) => {
     webFrame.setZoomLevel(delta === 0 ? 0 : Math.max(-3, Math.min(5, webFrame.getZoomLevel() + delta)));
+  },
+  appUpdateState: (): Promise<AppUpdateState> => ipcRenderer.invoke('app-update-get'),
+  appUpdateInstall: (): Promise<void> => ipcRenderer.invoke('app-update-install'),
+  onAppUpdateState: (listener: (state: AppUpdateState) => void) => {
+    const handler = (_e: Electron.IpcRendererEvent, state: AppUpdateState) => listener(state);
+    ipcRenderer.on('app-update-state', handler);
+    return () => ipcRenderer.removeListener('app-update-state', handler);
   },
   setTitleBarTheme: (color: string, symbolColor: string) =>
     ipcRenderer.invoke('set-titlebar-theme', color, symbolColor),

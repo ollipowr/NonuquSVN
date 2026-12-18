@@ -20,6 +20,7 @@ import {
   saveSnapshot,
 } from './snapshotStore';
 import { measureStorageCleanup, runStorageCleanup, wipeUserData } from './storageCleanup';
+import { getAppUpdateState, installAppUpdate, startAppUpdate } from './appUpdate';
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
@@ -167,6 +168,9 @@ title: 'NonuquSVN',
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null); // no native File/Edit menu
   createWindow();
+  setTimeout(() => {
+    void startAppUpdate(next => mainWindow?.webContents.send('app-update-state', next));
+  }, 5000);
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
@@ -211,6 +215,9 @@ ipcMain.handle('app-action', (_e, action: 'quit' | 'reload' | 'devtools') => {
 });
 
 ipcMain.handle('get-arg-path', () => shellRequest.path);
+
+ipcMain.handle('app-update-get', () => getAppUpdateState());
+ipcMain.handle('app-update-install', () => installAppUpdate());
 
   ipcMain.handle('exec', async (_e, command: string, opts: { cwd: string; timeout?: number }) => {
     return runCommand(command, opts.cwd, opts.timeout);
