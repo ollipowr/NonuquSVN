@@ -11,6 +11,10 @@ NonuquSVN is MIT licensed (see `LICENSE`). The app bundles the following third-p
 | `thinking-orbs` | MIT | Jakub Antalik |
 | `highlight.js` | BSD-3-Clause | Ivan Sagalaev |
 
+## Inspiration
+
+Design of some components was inspired by [Kokonut UI](https://kokonutui.com) (MIT).
+
 ## MIT License
 
 Applies to each MIT package above, with its own copyright holder.
