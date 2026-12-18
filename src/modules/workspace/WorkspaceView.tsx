@@ -151,9 +151,6 @@ export interface WorkspaceChrome {
   guard?: (proceed: () => void) => void;
 }
 
-/** Ready-made palette menu items; the host decides grouping and recents. */
-export type WorkspaceThemes = ContextMenuItem[];
-
 export type WorkspaceViewId =
   | 'changes'
   | 'projectLogs'
@@ -165,7 +162,7 @@ export type WorkspaceViewId =
 export function WorkspaceView({
   host,
   onChrome,
-  themes,
+  onOpenThemeMenu,
   initialView = 'changes',
   shellViewRequest,
   onViewChange,
@@ -173,8 +170,8 @@ export function WorkspaceView({
   host: HostAdapter;
   /** Host renders update/revision/settings itself; skip the built-in toolbar. */
   onChrome?: (chrome: WorkspaceChrome) => void;
-  /** Host-provided theme list; shows a palette button in the activity bar. */
-  themes?: WorkspaceThemes;
+  /** Opens the host's theme menu at the anchor; shows a palette button in the activity bar. */
+  onOpenThemeMenu?: (anchor: DOMRect) => void;
   /** View to open with; lets a host keep the view across remounts (e.g. branch switch). */
   initialView?: WorkspaceViewId;
   shellViewRequest?: { view: WorkspaceViewId; mergeMessage?: string };
@@ -1416,19 +1413,14 @@ export function WorkspaceView({
           setActiveView(id);
         }}
         footer={[
-          ...(themes
+          ...(onOpenThemeMenu
             ? [
                 {
                   id: 'theme',
                   icon: 'palette',
                   label: t('theme') as string,
-                  onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
-                    const r = e.currentTarget.getBoundingClientRect();
-                    openMenu(
-                      { clientX: r.right + 4, clientY: r.top },
-                      { target: null, items: themes },
-                    );
-                  },
+                  onClick: (e: React.MouseEvent<HTMLButtonElement>) =>
+                    onOpenThemeMenu(e.currentTarget.getBoundingClientRect()),
                 },
               ]
             : []),

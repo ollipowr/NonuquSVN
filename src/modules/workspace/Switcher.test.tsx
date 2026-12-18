@@ -110,7 +110,7 @@ it('marks the open working copy as current', () => {
   mount();
   expect(
     container.querySelector('.uiui-select-panel-head')?.textContent,
-  ).toContain('Branch wechseln');
+  ).toContain('Arbeitskopie wechseln');
   expect(
     container.querySelector('.uiui-select-popup')?.textContent,
   ).not.toContain('C:/a/');

@@ -66,7 +66,7 @@ it('shows project / branch and contains no search input or shortcut', () => {
   } as unknown as HostStorage);
   expect(container.textContent).toContain('Kundenportal');
   expect(container.textContent).toContain('Aktuelles Projekt');
-  expect(container.textContent).toContain('Aktueller Branch');
+  expect(container.textContent).toContain('Aktuelle Arbeitskopie');
   expect(
     container.querySelector('.svn-workspace-project-select .uiui-select-label')
       ?.textContent,

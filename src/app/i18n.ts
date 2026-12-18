@@ -21,11 +21,14 @@ const translations = {
   de: {
     navProjects: 'Projekte',
     currentProject: 'Aktuelles Projekt',
-    currentBranch: 'Aktueller Branch',
+    currentBranch: 'Aktuelle Arbeitskopie',
+    looseProject: 'Ohne Projekt',
+    assignToProject: 'Zu Projekt hinzufügen',
+    newProjectFromCopy: 'Neues Projekt aus dieser Kopie',
     chooseProject: 'Projekt wechseln',
     chooseProjectHint: (n: number) =>
       `${n} ${n === 1 ? 'Projekt' : 'Projekte'}`,
-    chooseBranch: 'Branch wechseln',
+    chooseBranch: 'Arbeitskopie wechseln',
     chooseBranchHint: (n: number) =>
       `${n} lokale ${n === 1 ? 'Arbeitskopie' : 'Arbeitskopien'}`,
     branchChangesHint: (n: number) =>
@@ -34,7 +37,7 @@ const translations = {
     navRepoBrowser: 'File-Browser',
     navChangelogs: 'Changelogs',
     navLocalChanges: 'Lokale Änderungen',
-    navBranchSelect: 'Branch auswählen',
+    navBranchSelect: 'Arbeitskopie auswählen',
     navCollapse: 'Navigation einklappen',
     appMenu: 'Menü',
     updateDownloading: 'Update wird geladen',
@@ -603,6 +606,8 @@ const translations = {
       'Ein Projekt verbindet ein SVN-Repository mit lokalen Arbeitskopien. Vorhandene Kopien werden übernommen, fehlende Branches ausgecheckt.',
     checkoutRepoLabel: 'SVN-Adresse des Repositorys',
     checkoutFolderLabel: 'Lokaler Zielordner',
+    checkoutNoCopyFound:
+      'In diesem Ordner (bis 3 Ebenen tief) wurde keine Arbeitskopie gefunden. Bitte die SVN-Adresse selbst eintragen.',
     checkoutFolderHint:
       'Hier landen die Arbeitskopien der Branches. Bereits darin liegende Kopien werden wiederverwendet.',
     checkoutLoad: 'Branches laden',
@@ -724,8 +729,6 @@ const translations = {
 
     // Menus and app shell
     switchTheme: 'Theme wechseln',
-    themeGroupLight: 'Hell',
-    themeGroupDark: 'Dunkel',
     menuFile: 'Datei',
     menuEdit: 'Bearbeiten',
     menuView: 'Ansicht',
@@ -813,11 +816,14 @@ const translations = {
   en: {
     navProjects: 'Projects',
     currentProject: 'Current project',
-    currentBranch: 'Current branch',
+    currentBranch: 'Current working copy',
+    looseProject: 'No project',
+    assignToProject: 'Add to project',
+    newProjectFromCopy: 'New project from this copy',
     chooseProject: 'Switch project',
     chooseProjectHint: (n: number) =>
       `${n} ${n === 1 ? 'project' : 'projects'}`,
-    chooseBranch: 'Switch branch',
+    chooseBranch: 'Switch working copy',
     chooseBranchHint: (n: number) =>
       `${n} local working ${n === 1 ? 'copy' : 'copies'}`,
     branchChangesHint: (n: number) =>
@@ -826,7 +832,7 @@ const translations = {
     navRepoBrowser: 'File Browser',
     navChangelogs: 'Changelogs',
     navLocalChanges: 'Local changes',
-    navBranchSelect: 'Select branch',
+    navBranchSelect: 'Select working copy',
     navCollapse: 'Collapse navigation',
     appMenu: 'Menu',
     updateDownloading: 'Downloading update',
@@ -1386,6 +1392,8 @@ const translations = {
       'A project links an SVN repository to local working copies. Existing copies are adopted, missing branches checked out.',
     checkoutRepoLabel: 'SVN address of the repository',
     checkoutFolderLabel: 'Local target folder',
+    checkoutNoCopyFound:
+      'No working copy found in this folder (up to 3 levels deep). Please enter the SVN address yourself.',
     checkoutFolderHint:
       'The working copies of the branches are stored here. Copies already in this folder are reused.',
     checkoutLoad: 'Load branches',
@@ -1504,8 +1512,6 @@ const translations = {
 
     // Menus and app shell
     switchTheme: 'Switch theme',
-    themeGroupLight: 'Light',
-    themeGroupDark: 'Dark',
     menuFile: 'File',
     menuEdit: 'Edit',
     menuView: 'View',

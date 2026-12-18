@@ -2,6 +2,7 @@ import {
   branchGroupKey,
   guessKindFromUrl,
   normalizePath,
+  repoBaseUrl,
 } from '@nonu/modules/branches/branches';
 import type { SvnRepoInfo } from '@nonu/svn';
 import { isInRepo } from './checkoutPlan.js';
@@ -73,7 +74,7 @@ export function attachWorkspace(
   const base: NonuquProject = project ?? {
     id: newProjectId(),
     name: repoName(url),
-    repositoryUrl: key,
+    repositoryUrl: repoBaseUrl(url),
     workspaceIds: [],
     createdAt: now,
     updatedAt: now,
@@ -95,7 +96,7 @@ export function attachWorkspace(
       };
   const nextProject: NonuquProject = {
     ...base,
-    repositoryUrl: base.repositoryUrl ?? key,
+    repositoryUrl: base.repositoryUrl ?? repoBaseUrl(url),
     workspaceIds: base.workspaceIds.includes(workspace.id)
       ? base.workspaceIds
       : [...base.workspaceIds, workspace.id],
@@ -114,5 +115,69 @@ export function attachWorkspace(
         )
       : [...store.workspaces, workspace],
     activeProjectId: base.id,
+  };
+}
+
+/** Files an opened working copy on its own, without choosing a project. */
+export function looseWorkspace(
+  store: ProjectStore,
+  path: string,
+  info: Pick<SvnRepoInfo, 'url' | 'workingCopyUrl'>,
+  now = Date.now(),
+): ProjectStore {
+  const url = info.workingCopyUrl ?? info.url;
+  if (!url) return store;
+  return {
+    ...store,
+    workspaces: [
+      ...store.workspaces,
+      {
+        id: newWorkspaceId(),
+        name: leafName(url),
+        svnUrl: url,
+        localPath: path,
+        kind: guessKindFromUrl(url) ?? 'other',
+        lastOpenedAt: now,
+      },
+    ],
+  };
+}
+
+/** Moves a working copy into an existing project, or into a new one named after its repository. */
+export function assignWorkspace(
+  store: ProjectStore,
+  workspaceId: string,
+  projectId?: string,
+  now = Date.now(),
+): ProjectStore {
+  const copy = store.workspaces.find((w) => w.id === workspaceId);
+  if (!copy) return store;
+  const target = projectId
+    ? store.projects.find((p) => p.id === projectId)
+    : undefined;
+  if (projectId && !target) return store;
+  const project: NonuquProject = target ?? {
+    id: newProjectId(),
+    name: repoName(copy.svnUrl),
+    repositoryUrl: repoBaseUrl(copy.svnUrl),
+    workspaceIds: [],
+    createdAt: now,
+    updatedAt: now,
+  };
+  const next = {
+    ...project,
+    workspaceIds: [...project.workspaceIds, workspaceId],
+    activeWorkspaceId: workspaceId,
+    updatedAt: now,
+  };
+  return {
+    ...store,
+    activeProjectId: project.id,
+    projects: target
+      ? store.projects.map((p) => (p.id === project.id ? next : p))
+      : [...store.projects, next],
+    workspaces: store.workspaces.map((w) =>
+      w.id === workspaceId ? { ...w, projectId: project.id } : w,
+    ),
   };
 }
