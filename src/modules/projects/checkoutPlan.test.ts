@@ -239,3 +239,32 @@ describe('planRows keeps working copies that svn list did not offer', () => {
     expect(rows[0].localPath).toBe('D:/w/trunk');
   });
 });
+
+describe('planRows with a working copy of the repository root', () => {
+  const root = 'https://svn.x/P/LibraryAnalysis';
+  const candidates = ['dev', 'rc', 'old'].map((name) => ({
+    name,
+    url: `${root}/${name}`,
+    kind: 'branch' as const,
+  }));
+  const rows = planRows(
+    candidates,
+    { version: 1, projects: [], workspaces: [] },
+    [{ path: 'C:\\S\\LibraryAnalysis', url: root }],
+    'C:\\S\\LibraryAnalysis',
+    new Map([['C:\\S\\LibraryAnalysis', ['dev', 'RC']]]),
+  );
+
+  it('treats existing subfolders as already on disk', () => {
+    expect(rows.find((r) => r.name === 'dev')?.localPath).toBe(
+      'C:\\S\\LibraryAnalysis\\dev',
+    );
+    expect(rows.find((r) => r.name === 'rc')?.localPath).toBe(
+      'C:\\S\\LibraryAnalysis\\rc',
+    );
+  });
+
+  it('still checks out a branch whose subfolder is missing', () => {
+    expect(rows.find((r) => r.name === 'old')?.localPath).toBeUndefined();
+  });
+});

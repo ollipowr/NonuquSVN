@@ -1,7 +1,7 @@
 import { t } from '@nonu/app/i18n';
 import type { HostStorage } from '@nonu/host/types';
 import { AuthDialog } from '@nonu/modules/auth/AuthDialog';
-import { normalizePath } from '@nonu/modules/branches/branches';
+import { normalizePath, repoBaseUrl } from '@nonu/modules/branches/branches';
 import {
   buildCheckoutArgs,
   detectSvnRepo,
@@ -9,7 +9,7 @@ import {
   runSvn,
   useSvnOperation,
 } from '@nonu/svn';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Button,
   Dialog,
@@ -60,6 +60,7 @@ export function CheckoutDialog({
   const [rows, setRows] = useState<PlanRow[] | null>(null);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
+  const [noCopyFound, setNoCopyFound] = useState('');
   const [notice, setNotice] = useState<OperationNotice>(null);
 
   const url = repoUrl.trim().replace(/\/+$/, '');
@@ -77,39 +78,60 @@ export function CheckoutDialog({
   const projectOf = (id?: string) =>
     store.projects.find((p) => p.id === id)?.name;
 
-  const load = () =>
+  const load = (repo = url, dir = folder) =>
     run(t('checkoutLoad') as string, async (credentials) => {
       const current = loadProjectStore(storage);
       setStore(current);
-      const root = await runSvn(['list', url], folder, credentials);
+      const root = await runSvn(['list', repo], dir, credentials);
       const rootDirs = parseSvnListDirs(root.stdout);
       const branchDirs = rootDirs.includes('branches')
         ? parseSvnListDirs(
-            (await runSvn(['list', `${url}/branches`], folder, credentials))
+            (await runSvn(['list', `${repo}/branches`], dir, credentials))
               .stdout,
           )
         : [];
       const candidates: BranchCandidate[] = branchCandidates(
-        url,
+        repo,
         rootDirs,
         branchDirs,
       );
       // Look on disk before planning, so an existing checkout is reused
       // instead of being checked out a second time next to itself.
-      const found: FoundCopy[] = folder.trim()
+      const found: FoundCopy[] = dir.trim()
         ? await scanWorkingCopies(
-            folder,
+            dir,
             listSubfolders,
             (p) => detectSvnRepo(p, credentials),
-            url,
+            repo,
           ).catch(() => [])
         : [];
-      const planned = planRows(candidates, current, found, folder);
+      const children = new Map<string, string[]>();
+      for (const f of found)
+        children.set(
+          f.path,
+          (await listSubfolders(f.path).catch(() => [])).map(
+            (p) => p.split(/[\\/]/).pop() ?? p,
+          ),
+        );
+      const planned = planRows(candidates, current, found, dir, children);
       setRows(planned);
       // Only what is already on disk starts selected. A repo can hold dozens
       // of release branches and nobody wants them all checked out.
-      setPicked(new Set(planned.filter((r) => r.localPath).map((r) => r.url)));
-      setName(existingProject?.name ?? repoName(url));
+      // A copy holding other listed branches is their container, not a branch of its own.
+      const holdsOthers = (r: PlanRow) =>
+        planned.some(
+          (o) =>
+            o.localPath &&
+            normalizeUrl(o.url).startsWith(`${normalizeUrl(r.url)}/`),
+        );
+      setPicked(
+        new Set(
+          planned
+            .filter((r) => r.localPath && !holdsOthers(r))
+            .map((r) => r.url),
+        ),
+      );
+      setName(projectForRepo(current, repo)?.name ?? repoName(repo));
       return (t('checkoutLoaded') as (n: number, onDisk: number) => string)(
         planned.length,
         planned.filter((r) => r.localPath).length,
@@ -142,7 +164,7 @@ export function CheckoutDialog({
         } else {
           // A working copy of a different branch must never be silently
           // adopted under this branch's name.
-          const actual = info.workingCopyUrl ?? info.url ?? '';
+          const actual = info.url ?? info.workingCopyUrl ?? '';
           if (actual && normalizeUrl(actual) !== normalizeUrl(row.url))
             throw new Error(
               (t('checkoutForeignCopy') as (p: string, u: string) => string)(
@@ -151,11 +173,7 @@ export function CheckoutDialog({
               ),
             );
         }
-        current = attachWorkspace(
-          current,
-          target,
-          await detectSvnRepo(target, credentials),
-        );
+        current = attachWorkspace(current, target, { url: row.url });
         current = withKind(current, target, row);
         // Save per branch so a failure partway leaves no unattached checkout.
         await saveProjectStore(storage, current);
@@ -182,6 +200,33 @@ export function CheckoutDialog({
     const path = await chooseFolder();
     if (path) setFolder(path);
   };
+
+  // Typed, pasted and picked folders all take this path; the delay waits out typing.
+  useEffect(() => {
+    setNoCopyFound('');
+    if (!folder.trim() || repoUrl.trim()) return;
+    let stale = false;
+    const timer = setTimeout(async () => {
+      const [first] = await scanWorkingCopies(folder, listSubfolders, (p) =>
+        detectSvnRepo(p),
+      ).catch(() => []);
+      if (stale) return;
+      if (!first) {
+        const probe = await detectSvnRepo(folder).catch((e) => ({
+          reason: String(e),
+        }));
+        if (!stale) setNoCopyFound(probe.reason ?? '-');
+        return;
+      }
+      const repo = repoBaseUrl(first.url);
+      setRepoUrl(repo);
+      void load(repo, folder);
+    }, 600);
+    return () => {
+      stale = true;
+      clearTimeout(timer);
+    };
+  }, [folder]);
 
   return (
     <>
@@ -214,6 +259,11 @@ export function CheckoutDialog({
           <p className="svn-checkout-muted">
             {t('checkoutFolderHint') as string}
           </p>
+          {noCopyFound && (
+            <p className="svn-checkout-muted" role="status">
+              {t('checkoutNoCopyFound') as string} ({noCopyFound})
+            </p>
+          )}
         </div>
 
         <div className="svn-checkout-row">

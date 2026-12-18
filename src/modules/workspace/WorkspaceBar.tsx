@@ -1,6 +1,7 @@
 import { t } from '@nonu/app/i18n';
 import type { HostStorage } from '@nonu/host/types';
 import { updateBranch } from '@nonu/modules/branches/branches';
+import { assignWorkspace } from '@nonu/modules/projects/attach';
 import {
   loadProjectStore,
   mergeProjects,
@@ -55,6 +56,7 @@ export function WorkspaceBar({
       workspaceKey(w.localPath) === workspaceKey(workspace) &&
       w.projectId === project?.id,
   );
+  const loose = !!copy && !copy.projectId;
   const upToDate = chrome?.updateAvailable === false;
   const branch =
     copy?.name ||
@@ -212,7 +214,9 @@ export function WorkspaceBar({
               ? onAddProject
               : undefined
           }
-          panelTitle={t('chooseProject') as string}
+          panelTitle={
+            (loose ? t('assignToProject') : t('chooseProject')) as string
+          }
           panelHint={(t('chooseProjectHint') as (n: number) => string)(
             store.projects.length,
           )}
@@ -228,9 +232,11 @@ export function WorkspaceBar({
                 </span>
                 <span className="uiui-select-label">
                   {project?.name ??
-                    (store.projects.length
-                      ? (t('navProjects') as string)
-                      : `${t('projectCreateAction') as string}…`)}
+                    (loose
+                      ? (t('looseProject') as string)
+                      : store.projects.length
+                        ? (t('navProjects') as string)
+                        : `${t('projectCreateAction') as string}…`)}
                 </span>
               </span>
               <UiuIcon name="expand_more" />
@@ -247,11 +253,24 @@ export function WorkspaceBar({
             ),
           }))}
           onChange={(projectId) =>
-            window.dispatchEvent(
-              new CustomEvent('svn-open-project', { detail: { projectId } }),
-            )
+            loose && copy
+              ? apply((s) => assignWorkspace(s, copy.id, projectId))
+              : window.dispatchEvent(
+                  new CustomEvent('svn-open-project', {
+                    detail: { projectId },
+                  }),
+                )
           }
           footer={[
+            ...(loose && copy
+              ? [
+                  {
+                    label: t('newProjectFromCopy') as string,
+                    icon: 'add',
+                    onClick: () => apply((s) => assignWorkspace(s, copy.id)),
+                  },
+                ]
+              : []),
             ...(onAddProject
               ? [
                   {

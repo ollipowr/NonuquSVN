@@ -2,7 +2,7 @@ import type { ShellRequest } from '@nonu/host/shellRequest';
 import type { HostAdapter, HostStorage } from '@nonu/host/types';
 import { ProjectLogView } from '@nonu/modules/history/ProjectLogView';
 import { StartPage } from '@nonu/modules/home/StartPage';
-import { attachWorkspace } from '@nonu/modules/projects/attach';
+import { looseWorkspace } from '@nonu/modules/projects/attach';
 import { CheckoutDialog } from '@nonu/modules/projects/CheckoutDialog';
 import { importRecentFolders } from '@nonu/modules/projects/importRecents';
 import {
@@ -49,6 +49,8 @@ import {
   OutputDock,
   ProgressBar,
   resolveThemeId,
+  ThemeMenu,
+  type ThemeMode,
   ThemeProvider,
   Toast,
   type ToastNotice,
@@ -58,41 +60,14 @@ import {
 } from 'uiuiui';
 import { globalStorage, NAV_EXPANDED_KEY } from './globalStorage';
 import { outputDockProps } from './outputDock';
-import { THEME_GROUPS, THEMES } from './themes';
+import { THEMES } from './themes';
 import { useAppUpdate } from './useAppUpdate';
 import './AppUpdate.css';
 import './shell.css';
 import { getLocale, subscribeLocale, t } from './i18n';
 
-const THEME_RECENT_KEY = 'svn.standalone.themeRecent';
-const RECENT_LIMIT = 3;
-
-/** Palette menu: last-used themes first, then one submenu per brightness group. */
-function themeMenuItems(
-  active: string,
-  recent: string[],
-  onSelect: (id: string) => void,
-): ContextMenuItem[] {
-  const entry = (id: string): ContextMenuItem => {
-    const th = THEMES.find((t) => t.id === id)!;
-    return {
-      label: th.name,
-      checked: th.id === active,
-      theme: th.id,
-      onClick: () => onSelect(th.id),
-    };
-  };
-  return [
-    ...recent.map(entry),
-    ...(recent.length ? [{ separator: true }] : []),
-    ...THEME_GROUPS.map((g) => ({
-      label: g.label(),
-      submenu: g.ids.map(entry),
-    })),
-  ];
-}
-
 const THEME_KEY = 'svn.standalone.theme';
+const THEME_MODE_KEY = 'svn.standalone.themeMode';
 
 function tintTitleBar(css: CSSStyleDeclaration) {
   const color = css.getPropertyValue('--uiui-bg-secondary').trim();
@@ -248,7 +223,7 @@ function TitleBar({
 
 function HomeShell({
   host,
-  themeItems,
+  onOpenThemeMenu,
   hasWorkspace,
   hasProject,
   activeView,
@@ -257,7 +232,7 @@ function HomeShell({
   children,
 }: {
   host: HostAdapter;
-  themeItems: ContextMenuItem[];
+  onOpenThemeMenu: (anchor: DOMRect) => void;
   hasWorkspace: boolean;
   hasProject: boolean;
   activeView: WorkspaceViewId;
@@ -267,9 +242,6 @@ function HomeShell({
 }) {
   const outputToggle = useOutputToggleAction();
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [themeMenu, setThemeMenu] = useState<{ x: number; y: number } | null>(
-    null,
-  );
   // Badges come from the same sources as WorkspaceView, so they stay visible
   // on project-level views too (re-rendered on every status refresh).
   useWorkspaceStatusVersion();
@@ -306,10 +278,8 @@ function HomeShell({
             id: 'theme',
             icon: 'palette',
             label: t('switchTheme'),
-            onClick: (e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              setThemeMenu({ x: rect.right + 4, y: rect.top });
-            },
+            onClick: (e) =>
+              onOpenThemeMenu(e.currentTarget.getBoundingClientRect()),
           },
           {
             id: 'settings',
@@ -329,13 +299,6 @@ function HomeShell({
       </div>
       {settingsOpen && (
         <SvnSettingsPanel host={host} onClose={() => setSettingsOpen(false)} />
-      )}
-      {themeMenu && (
-        <ContextMenu
-          {...themeMenu}
-          onClose={() => setThemeMenu(null)}
-          items={themeItems}
-        />
       )}
     </div>
   );
@@ -362,35 +325,48 @@ export function App({ adapter }: { adapter: HostAdapter }) {
       THEMES,
     ),
   );
-  const [recentThemes, setRecentThemes] = useState<string[]>(() => {
-    const stored = window.svnHost.storageGetGlobal(THEME_RECENT_KEY);
-    return Array.isArray(stored)
-      ? stored
-          .filter((id) => THEMES.some((t) => t.id === id))
-          .slice(0, RECENT_LIMIT)
-      : [];
+  const [mode, setMode] = useState<ThemeMode>(() => {
+    const stored = window.svnHost.storageGetGlobal(THEME_MODE_KEY);
+    if (stored === 'light' || stored === 'dark' || stored === 'system')
+      return stored;
+    return THEMES.find((t) => t.id === theme)?.scheme ?? 'dark';
   });
+  const [themeMenu, setThemeMenu] = useState<{ x: number; y: number } | null>(
+    null,
+  );
   useEffect(() => {
     void window.svnHost.storageSetGlobal(THEME_KEY, theme);
   }, [theme]);
-  const selectTheme = (id: string) => {
+  useEffect(() => {
+    void window.svnHost.storageSetGlobal(THEME_MODE_KEY, mode);
+  }, [mode]);
+  const applyTheme = (id: string, nextMode: ThemeMode) => {
     setTheme(id);
-    const next = [id, ...recentThemes.filter((r) => r !== id)].slice(
-      0,
-      RECENT_LIMIT,
-    );
-    setRecentThemes(next);
-    void window.svnHost.storageSetGlobal(THEME_RECENT_KEY, next);
+    setMode(nextMode);
   };
+  const selectTheme = (id: string) =>
+    applyTheme(id, THEMES.find((t) => t.id === id)?.scheme ?? mode);
+  const openThemeMenu = (anchor: DOMRect) =>
+    setThemeMenu({ x: anchor.right + 4, y: anchor.top });
   return (
     <LabelsProvider labels={labels}>
       <ThemeProvider themes={THEMES} themeId={theme} onApplied={tintTitleBar}>
         <AppContent
           adapter={adapter}
           theme={theme}
-          recentThemes={recentThemes}
           selectTheme={selectTheme}
+          onOpenThemeMenu={openThemeMenu}
         />
+        {themeMenu && (
+          <ThemeMenu
+            {...themeMenu}
+            themes={THEMES}
+            themeId={theme}
+            mode={mode}
+            onChange={applyTheme}
+            onClose={() => setThemeMenu(null)}
+          />
+        )}
       </ThemeProvider>
     </LabelsProvider>
   );
@@ -399,13 +375,13 @@ export function App({ adapter }: { adapter: HostAdapter }) {
 function AppContent({
   adapter,
   theme,
-  recentThemes,
   selectTheme,
+  onOpenThemeMenu,
 }: {
   adapter: HostAdapter;
   theme: string;
-  recentThemes: string[];
   selectTheme: (id: string) => void;
+  onOpenThemeMenu: (anchor: DOMRect) => void;
 }) {
   useSyncExternalStore(subscribeLocale, getLocale);
   const update = useAppUpdate();
@@ -453,7 +429,6 @@ function AppContent({
     view: WorkspaceViewId;
     mergeMessage?: string;
   }>();
-  const workspaceThemeItems = themeMenuItems(theme, recentThemes, selectTheme);
 
   const handleChrome = React.useCallback((nextChrome: WorkspaceChrome) => {
     setChrome(nextChrome);
@@ -486,7 +461,7 @@ function AppContent({
           try {
             const info = await detectSvnRepo(p);
             if (info.isWorkingCopy) {
-              store = attachWorkspace(
+              store = looseWorkspace(
                 loadProjectStore(adapter.storage),
                 p,
                 info,
@@ -775,7 +750,7 @@ function AppContent({
         )}
         <HomeShell
           host={adapter}
-          themeItems={workspaceThemeItems}
+          onOpenThemeMenu={onOpenThemeMenu}
           hasWorkspace={!!workspacePath}
           hasProject={!!activeProject}
           activeView={workspaceView}
@@ -839,7 +814,7 @@ function AppContent({
           key={workspacePath}
           host={adapter}
           onChrome={handleChrome}
-          themes={workspaceThemeItems}
+          onOpenThemeMenu={onOpenThemeMenu}
           initialView={workspaceView}
           shellViewRequest={shellViewRequest}
           onViewChange={(view) => {

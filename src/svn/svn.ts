@@ -293,7 +293,8 @@ export function isConnectionError(err: SvnError): boolean {
   return CONNECTION_FAILED.test(`${err.message}\n${err.stderr}`);
 }
 
-const WC_LOCKED = /E155004/;
+// E155037: an interrupted earlier operation left the working copy in the same state as a lock.
+const WC_LOCKED = /E155004|E155037/;
 
 export function isLockedError(err: SvnError): boolean {
   return WC_LOCKED.test(`${err.message}\n${err.stderr}`);

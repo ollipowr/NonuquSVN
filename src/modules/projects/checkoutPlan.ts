@@ -97,6 +97,7 @@ export function planRows(
   store: ProjectStore,
   found: FoundCopy[],
   parentFolder: string,
+  children: Map<string, string[]> = new Map(),
 ): PlanRow[] {
   const byUrl = new Map(found.map((f) => [normalizeUrl(f.url), f.path]));
   const parent = parentFolder.replace(/[\\/]+$/, '');
@@ -104,8 +105,20 @@ export function planRows(
   // so the dialog does not show `C:\Work/search8`.
   const sep = parent.includes('\\') && !parent.includes('/') ? '\\' : '/';
   const used = new Set<string>();
+  // A branch below a working copy's URL is that copy's subfolder, if it exists.
+  const inside = (c: BranchCandidate): string | undefined => {
+    for (const f of found) {
+      const base = `${normalizeUrl(f.url)}/`;
+      const url = normalizeUrl(c.url);
+      if (!url.startsWith(base)) continue;
+      const rel = c.url.replace(/\/+$/, '').slice(base.length).split('/');
+      const folders = children.get(f.path)?.map((n) => n.toLowerCase());
+      if (folders?.includes(rel[0].toLowerCase()))
+        return [f.path.replace(/[\\/]+$/, ''), ...rel].join(sep);
+    }
+  };
   const row = (c: BranchCandidate): PlanRow => {
-    const onDisk = byUrl.get(normalizeUrl(c.url));
+    const onDisk = byUrl.get(normalizeUrl(c.url)) ?? inside(c);
     const copy = existingCopy(store, c.url);
     // Two branches with the same leaf name must not share a target folder.
     let folder = targetFolderName(c.name);

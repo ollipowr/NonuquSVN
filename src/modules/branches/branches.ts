@@ -32,15 +32,19 @@ const REGISTRY_KEY = 'svn.branches.v2';
 
 export const EMPTY_REGISTRY: BranchRegistry = { entries: [], roots: [] };
 
-export function branchGroupKey(url: string): string {
+/** The repository URL without trunk/branches/tags, in its original case. */
+export function repoBaseUrl(url: string): string {
   const clean = url.replace(/\\/g, '/').replace(/\/+$/, '');
   const parts = clean.split('/');
   const marker = parts.findIndex((part) =>
     ['trunk', 'branches', 'tags'].includes(part.toLowerCase()),
   );
-  return marker >= 0
-    ? parts.slice(0, marker).join('/').toLowerCase()
-    : clean.toLowerCase();
+  return marker >= 0 ? parts.slice(0, marker).join('/') : clean;
+}
+
+/** Lower-cased comparison key; never use it as a URL to connect to. */
+export function branchGroupKey(url: string): string {
+  return repoBaseUrl(url).toLowerCase();
 }
 
 function legacyRegistryKey(cwd: string): string {

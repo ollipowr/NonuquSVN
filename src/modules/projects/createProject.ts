@@ -1,4 +1,4 @@
-import { branchGroupKey } from '@nonu/modules/branches/branches';
+import { branchGroupKey, repoBaseUrl } from '@nonu/modules/branches/branches';
 import {
   type NonuquProject,
   newProjectId,
@@ -26,7 +26,7 @@ export function addProject(
   const project: NonuquProject = {
     id: newProjectId(),
     name: name.trim(),
-    repositoryUrl: repositoryUrl ? branchGroupKey(repositoryUrl) : undefined,
+    repositoryUrl: repositoryUrl ? repoBaseUrl(repositoryUrl) : undefined,
     workspaceIds: [],
     createdAt: now,
     updatedAt: now,

@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { attachWorkspace, repoName } from './attach.js';
+import {
+  assignWorkspace,
+  attachWorkspace,
+  looseWorkspace,
+  repoName,
+} from './attach.js';
 import type { ProjectStore } from './projects.js';
 
 const empty: ProjectStore = { version: 1, projects: [], workspaces: [] };
@@ -26,7 +31,7 @@ describe('attachWorkspace', () => {
     expect(two.projects).toHaveLength(1);
     expect(two.projects[0]).toMatchObject({
       name: 'Kundenportal',
-      repositoryUrl: 'https://svn.example.de/svn/kundenportal',
+      repositoryUrl: 'https://svn.example.de/svn/Kundenportal',
     });
     expect(two.workspaces.map((workspace) => workspace.name)).toEqual([
       'trunk',
@@ -76,7 +81,7 @@ describe('attachWorkspace', () => {
       3,
     );
     expect(next.projects[0].repositoryUrl).toBe(
-      'https://svn.example.de/svn/kundenportal',
+      'https://svn.example.de/svn/Kundenportal',
     );
     expect(
       attachWorkspace(
@@ -90,5 +95,37 @@ describe('attachWorkspace', () => {
 
   it('returns the same store without a URL', () => {
     expect(attachWorkspace(empty, 'C:/a', {}, 1)).toBe(empty);
+  });
+});
+
+describe('looseWorkspace / assignWorkspace', () => {
+  const info = { url: 'svn://h/r/branches/b1' };
+
+  it('files an opened copy without a project', () => {
+    const next = looseWorkspace(empty, 'C:/a/kernel', info, 1);
+    expect(next.projects).toEqual([]);
+    expect(next.workspaces[0]).toMatchObject({
+      localPath: 'C:/a/kernel',
+      kind: 'branch',
+    });
+    expect(next.workspaces[0].projectId).toBeUndefined();
+  });
+
+  it('assigns to a new project named after the repository', () => {
+    const loose = looseWorkspace(empty, 'C:/a/kernel', info, 1);
+    const next = assignWorkspace(loose, loose.workspaces[0].id, undefined, 2);
+    expect(next.projects).toHaveLength(1);
+    expect(next.projects[0].name).toBe('r');
+    expect(next.workspaces[0].projectId).toBe(next.projects[0].id);
+  });
+
+  it('assigns to an existing project and ignores an unknown one', () => {
+    const first = looseWorkspace(empty, 'C:/a/x', info, 1);
+    const base = assignWorkspace(first, first.workspaces[0].id);
+    const second = looseWorkspace(base, 'C:/a/y', info, 3);
+    const id = second.workspaces[1].id;
+    expect(assignWorkspace(second, id, 'nope')).toBe(second);
+    const next = assignWorkspace(second, id, base.projects[0].id);
+    expect(next.projects[0].workspaceIds).toContain(id);
   });
 });

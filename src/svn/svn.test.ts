@@ -1,7 +1,7 @@
 import type { SnapshotFileInput } from '@nonu/host/types';
 import { setPanelHost } from '@nonu/stores';
 import { describe, expect, it, vi } from 'vitest';
-import { runSvn, setSnapshotGate } from './svn';
+import { isLockedError, runSvn, SvnError, setSnapshotGate } from './svn';
 
 const STATUS =
   'M       a.txt\n?       new.txt\n!       gone.txt\nC       c.txt\n';
@@ -184,5 +184,14 @@ describe('runSvn', () => {
       ['commit', '-m', 'Fix parser & preserve message', '--non-interactive'],
       { cwd: 'C:\\work', timeout: 60000 },
     );
+  });
+});
+
+describe('isLockedError', () => {
+  it.each([
+    "svn: E155004: Working copy 'C:\\wc' locked.",
+    "svn: E155037: Previous operation has not finished; run 'cleanup' if it was interrupted",
+  ])('detects %s', (stderr) => {
+    expect(isLockedError(new SvnError('x', stderr, 1))).toBe(true);
   });
 });
