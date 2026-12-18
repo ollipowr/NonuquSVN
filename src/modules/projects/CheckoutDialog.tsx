@@ -1,12 +1,6 @@
 import { t } from '@nonu/app/i18n';
-import { Button } from '@nonu/components';
-import { AuthDialog } from '@nonu/components/dialogs/AuthDialog';
-import { Dialog } from '@nonu/components/dialogs/Dialog';
-import { ProgressBar } from '@nonu/components/ui/ProgressBar';
-import { StructuredListRow } from '@nonu/components/ui/StructuredListRow';
-import { TextField } from '@nonu/components/ui/TextField';
-import { TextInput } from '@nonu/components/ui/TextInput';
 import type { HostStorage } from '@nonu/host/types';
+import { AuthDialog } from '@nonu/modules/auth/AuthDialog';
 import { normalizePath } from '@nonu/modules/branches/branches';
 import {
   buildCheckoutArgs,
@@ -16,6 +10,14 @@ import {
   useSvnOperation,
 } from '@nonu/svn';
 import { useState } from 'react';
+import {
+  Button,
+  Dialog,
+  ProgressBar,
+  StructuredListRow,
+  TextField,
+  TextInput,
+} from 'uiuiui';
 import { attachWorkspace, repoName } from './attach.js';
 import {
   type BranchCandidate,

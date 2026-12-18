@@ -1,7 +1,7 @@
 import { t } from '@nonu/app/i18n';
-import { Dialog } from '@nonu/components';
 import type { SvnProperty } from '@nonu/svn';
 import React from 'react';
+import { Dialog } from 'uiuiui';
 import './PropertiesDialog.css';
 
 interface PropertiesDialogProps {

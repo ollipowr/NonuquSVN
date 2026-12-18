@@ -8,8 +8,8 @@
 
 .svn-repo-error {
   padding: 6px 8px;
-  font-size: var(--nonu-text-sm);
-  color: var(--nonu-error, #e5534b);
+  font-size: var(--uiui-text-sm);
+  color: var(--uiui-error, #e5534b);
 }
 
 .svn-repo-tree {
@@ -29,24 +29,24 @@
   border: none;
   color: inherit;
   font: inherit;
-  font-size: var(--nonu-text-md);
+  font-size: var(--uiui-text-md);
   text-align: left;
   cursor: pointer;
 }
 
 .svn-repo-row:hover {
-  background: var(--nonu-bg-hover, rgba(127, 127, 127, 0.12));
+  background: var(--uiui-bg-hover, rgba(127, 127, 127, 0.12));
 }
 .svn-repo-row--focus {
-  outline: 1px solid var(--nonu-accent, #4c8dff);
+  outline: 1px solid var(--uiui-accent, #4c8dff);
   outline-offset: -1px;
 }
 .svn-repo-row--selected {
-  background: var(--nonu-bg-selected, rgba(76, 141, 255, 0.2));
+  background: var(--uiui-bg-selected, rgba(76, 141, 255, 0.2));
 }
 
 .svn-repo-icon {
-  font-size: var(--nonu-icon-md);
+  font-size: var(--uiui-icon-md);
   opacity: 0.8;
 }
 .svn-repo-name {

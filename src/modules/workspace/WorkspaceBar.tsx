@@ -1,13 +1,4 @@
 import { t } from '@nonu/app/i18n';
-import {
-  ConfirmDialog,
-  ContextMenu,
-  type ContextMenuItem,
-  Dialog,
-} from '@nonu/components';
-import { Button } from '@nonu/components/ui/Button';
-import { Select } from '@nonu/components/ui/Select';
-import { TextField } from '@nonu/components/ui/TextField';
 import type { HostStorage } from '@nonu/host/types';
 import { updateBranch } from '@nonu/modules/branches/branches';
 import {
@@ -24,6 +15,16 @@ import {
 } from '@nonu/modules/projects/projects';
 import { type MouseEvent as ReactMouseEvent, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import {
+  Button,
+  ConfirmDialog,
+  ContextMenu,
+  type ContextMenuItem,
+  Dialog,
+  Select,
+  TextField,
+  UiuIcon,
+} from 'uiuiui';
 import { Switcher } from './Switcher.js';
 import type { SwitcherRow } from './switcherRows.js';
 import type { WorkspaceChrome } from './WorkspaceView.js';
@@ -217,26 +218,22 @@ export function WorkspaceBar({
           )}
           trigger={
             <>
-              <span
-                className="svn-workspace-choice-icon material-symbols-outlined"
-                aria-hidden="true"
-              >
-                folder_open
-              </span>
+              <UiuIcon
+                name="folder_open"
+                className="svn-workspace-choice-icon"
+              />
               <span className="svn-workspace-choice-text">
                 <span className="svn-workspace-choice-kicker">
                   {t('currentProject')}
                 </span>
-                <span className="svn-select-label">
+                <span className="uiui-select-label">
                   {project?.name ??
                     (store.projects.length
                       ? (t('navProjects') as string)
                       : `${t('projectCreateAction') as string}…`)}
                 </span>
               </span>
-              <span className="material-symbols-outlined" aria-hidden="true">
-                expand_more
-              </span>
+              <UiuIcon name="expand_more" />
             </>
           }
           options={store.projects.map((p) => ({
@@ -303,9 +300,7 @@ export function WorkspaceBar({
           else update();
         }}
       >
-        <span className="material-symbols-outlined" aria-hidden="true">
-          {upToDate ? 'check' : 'download'}
-        </span>
+        <UiuIcon name={upToDate ? 'check' : 'download'} />
         {t(upToDate ? 'upToDate' : 'update') as string}
       </Button>
       <Button
@@ -320,9 +315,7 @@ export function WorkspaceBar({
         }
         onClick={() => chrome?.openMerge?.()}
       >
-        <span className="material-symbols-outlined" aria-hidden="true">
-          merge
-        </span>
+        <UiuIcon name="merge" />
         {t('mergeTitle') as string} …
       </Button>
       {createPortal(

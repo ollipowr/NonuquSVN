@@ -1,0 +1,31 @@
+.dialog-box.svn-auth-dialog {
+  max-width: 280px;
+  padding: 14px;
+  gap: 10px;
+}
+
+.svn-auth-title {
+  font-weight: 600;
+  font-size: var(--uiui-text-md);
+}
+
+.svn-auth-hint {
+  font-size: var(--uiui-text-sm);
+  color: var(--uiui-text-muted);
+  line-height: 1.5;
+}
+
+.svn-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--uiui-text-sm);
+  color: var(--uiui-text-muted);
+}
+
+.svn-auth-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--uiui-text-sm);
+}

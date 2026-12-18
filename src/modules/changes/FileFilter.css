@@ -3,17 +3,17 @@
   align-items: center;
   gap: 4px;
   padding: 2px 7px;
-  border: 1px solid var(--nonu-border);
-  border-radius: 10px;
-  color: var(--nonu-text-muted);
-  background: var(--nonu-bg);
+  border: 1px solid var(--uiui-border);
+  border-radius: var(--uiui-radius-lg);
+  color: var(--uiui-text-muted);
+  background: var(--uiui-bg);
 }
 .svn-file-filter:focus-within {
-  border-color: var(--nonu-primary);
+  border-color: var(--uiui-primary);
 }
 .svn-file-filter__icon {
   flex-shrink: 0;
-  font-size: var(--nonu-icon-sm);
+  font-size: var(--uiui-icon-sm);
 }
 .svn-file-filter__input {
   flex: 1;
@@ -27,8 +27,8 @@
   cursor: pointer;
 }
 .svn-file-filter__clear:hover {
-  color: var(--nonu-text);
+  color: var(--uiui-text);
 }
-.svn-file-filter__clear .material-symbols-outlined {
-  font-size: var(--nonu-icon-sm);
+.svn-file-filter__clear .tabler-icon {
+  font-size: var(--uiui-icon-sm);
 }

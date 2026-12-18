@@ -9,8 +9,8 @@
 .svn-log-filter {
   flex: 0 0 auto;
   padding: 6px 10px;
-  border-bottom: 1px solid var(--nonu-border);
-  background: var(--nonu-bg-secondary);
+  border-bottom: 1px solid var(--uiui-border);
+  background: var(--uiui-bg-secondary);
 }
 .svn-log-filter .svn-file-filter {
   width: 100%;
@@ -21,18 +21,18 @@
   gap: 6px;
   align-items: end;
   padding: 7px 10px 0;
-  background: var(--nonu-bg-secondary);
+  background: var(--uiui-bg-secondary);
 }
 .svn-log-range label {
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 3px;
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-xs);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-xs);
   text-transform: uppercase;
 }
-.svn-log-range .svn-input {
+.svn-log-range .uiui-input {
   width: 100%;
 }
 /* Native indicator is hidden; the themed button below opens the picker via showPicker(). */
@@ -40,10 +40,10 @@
   position: relative;
   min-width: 0;
 }
-.svn-log-range-field .svn-input {
+.svn-log-range-field .uiui-input {
   padding-right: 24px;
 }
-.svn-log-range .svn-input::-webkit-calendar-picker-indicator {
+.svn-log-range .uiui-input::-webkit-calendar-picker-indicator {
   display: none;
 }
 .svn-log-range-calendar {
@@ -58,14 +58,14 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
   cursor: pointer;
 }
 .svn-log-range-calendar:hover {
-  color: var(--nonu-text);
+  color: var(--uiui-text);
 }
-.svn-log-range-calendar .material-symbols-outlined {
-  font-size: var(--nonu-icon-md);
+.svn-log-range-calendar .tabler-icon {
+  font-size: var(--uiui-icon-md);
 }
 .svn-log-range-clear {
   display: grid;
@@ -74,11 +74,11 @@
   height: 22px;
   border: 0;
   background: transparent;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
   cursor: pointer;
 }
-.svn-log-range-clear .material-symbols-outlined {
-  font-size: var(--nonu-icon-sm);
+.svn-log-range-clear .tabler-icon {
+  font-size: var(--uiui-icon-sm);
 }
 .svn-log-layout {
   flex: 1;
@@ -119,13 +119,13 @@
   text-align: left;
 }
 .svn-log-row-revision {
-  font: 600 var(--nonu-text-sm) var(--nonu-font-mono, monospace);
-  color: var(--nonu-text);
+  font: 600 var(--uiui-text-sm) var(--uiui-font-mono, monospace);
+  color: var(--uiui-text);
 }
 .svn-log-row-symbols {
   display: flex;
   gap: 2px;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-log-row-symbols {
   gap: 7px;
@@ -135,16 +135,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
 }
 .svn-log-row-message {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
 }
 .svn-log-row-date {
-  color: var(--nonu-text-faint);
+  color: var(--uiui-text-faint);
   font-variant-numeric: tabular-nums;
 }
 .svn-log-detail {
@@ -156,31 +156,31 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-sm);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-sm);
 }
 .svn-log-detail-meta strong {
-  color: var(--nonu-text);
-  font-family: var(--nonu-font-mono, monospace);
+  color: var(--uiui-text);
+  font-family: var(--uiui-font-mono, monospace);
 }
 .svn-log-detail-meta time {
   margin-left: auto;
 }
 .svn-log-detail h3 {
   margin: 20px 0 8px;
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-xs);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-xs);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 .svn-log-detail-message {
   white-space: pre-wrap;
   line-height: 1.5;
-  font-size: var(--nonu-text-base);
+  font-size: var(--uiui-text-base);
 }
 .svn-log-files {
-  border: 1px solid var(--nonu-border);
-  border-radius: 5px;
+  border: 1px solid var(--uiui-border);
+  border-radius: var(--uiui-radius-sm);
   overflow: hidden;
 }
 .svn-log-file {
@@ -192,20 +192,20 @@
   align-items: center;
   padding: 5px 10px;
   background: transparent;
-  color: var(--nonu-text);
+  color: var(--uiui-text);
   text-align: left;
   cursor: pointer;
-  font: var(--nonu-text-sm) var(--nonu-font-mono, monospace);
+  font: var(--uiui-text-sm) var(--uiui-font-mono, monospace);
 }
 .svn-log-file + .svn-log-file {
-  border-top: 1px solid var(--nonu-border);
+  border-top: 1px solid var(--uiui-border);
 }
 .svn-log-file:hover {
-  background: var(--nonu-bg-secondary);
+  background: var(--uiui-bg-secondary);
 }
 .svn-log-file--active {
-  background: color-mix(in srgb, var(--nonu-primary) 12%, transparent);
-  box-shadow: inset 3px 0 var(--nonu-primary);
+  background: color-mix(in srgb, var(--uiui-primary) 12%, transparent);
+  box-shadow: inset 3px 0 var(--uiui-primary);
 }
 .svn-log-file > span:nth-child(2) {
   overflow: hidden;
@@ -215,7 +215,7 @@
   text-align: left;
 }
 .svn-log-file small {
-  color: var(--nonu-text-faint);
+  color: var(--uiui-text-faint);
 }
 .svn-revision-list {
   display: flex;
@@ -242,26 +242,26 @@
 .svn-log-row--disabled {
   opacity: 0.6;
   cursor: default;
-  background: color-mix(in srgb, var(--nonu-success) 8%, transparent);
+  background: color-mix(in srgb, var(--uiui-success) 8%, transparent);
 }
 .svn-log-row--disabled:hover {
-  background: color-mix(in srgb, var(--nonu-success) 8%, transparent);
+  background: color-mix(in srgb, var(--uiui-success) 8%, transparent);
 }
 .svn-log-row-badge {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--nonu-text-xs);
-  color: var(--nonu-success);
+  font-size: var(--uiui-text-xs);
+  color: var(--uiui-success);
 }
 .svn-log-state {
   padding: 20px;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
   text-align: center;
 }
 .svn-log-state--error {
-  color: var(--nonu-error);
-  border-bottom: 1px solid var(--nonu-border);
+  color: var(--uiui-error);
+  border-bottom: 1px solid var(--uiui-border);
 }
 .svn-log-pagination {
   flex: 0 0 auto;
@@ -270,10 +270,10 @@
   align-items: center;
   gap: 8px;
   padding: 6px 6px 6px 10px;
-  border-top: 1px solid var(--nonu-border);
-  background: var(--nonu-bg-secondary);
-  font-size: var(--nonu-text-xs);
-  color: var(--nonu-text-muted);
+  border-top: 1px solid var(--uiui-border);
+  background: var(--uiui-bg-secondary);
+  font-size: var(--uiui-text-xs);
+  color: var(--uiui-text-muted);
 }
 .svn-log-pagination span {
   margin-right: auto;
@@ -296,9 +296,9 @@
   }
   .svn-log-left-pane,
   .svn-log-detail {
-    border-bottom: 1px solid var(--nonu-border);
+    border-bottom: 1px solid var(--uiui-border);
   }
-  .svn-log-layout > .svn-splitter {
+  .svn-log-layout > .uiui-splitter {
     display: none;
   }
   .svn-log-row-date {

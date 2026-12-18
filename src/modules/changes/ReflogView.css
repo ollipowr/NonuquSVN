@@ -23,11 +23,11 @@
 
 .reflog-row,
 .reflog-file {
-  --svn-list-row-padding: 8px 12px;
+  --uiui-list-row-padding: 8px 12px;
 }
 
 .reflog-file {
-  --svn-list-row-padding: 5px 12px;
+  --uiui-list-row-padding: 5px 12px;
 }
 
 .reflog-command {
@@ -38,7 +38,7 @@
 }
 
 .reflog-when {
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -46,17 +46,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--nonu-text-muted);
-  font: var(--nonu-text-xs) var(--nonu-font-mono, monospace);
+  color: var(--uiui-text-muted);
+  font: var(--uiui-text-xs) var(--uiui-font-mono, monospace);
 }
 
 .reflog-count {
   min-width: 16px;
   padding: 0 6px;
-  border-radius: 8px;
-  background: var(--nonu-bg-tertiary);
-  color: var(--nonu-text-faint);
-  font-size: var(--nonu-text-xs);
+  border-radius: var(--uiui-radius-lg);
+  background: var(--uiui-bg-tertiary);
+  color: var(--uiui-text-faint);
+  font-size: var(--uiui-text-xs);
   text-align: center;
 }
 
@@ -74,8 +74,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--nonu-border);
-  background: var(--nonu-bg-secondary);
+  border-bottom: 1px solid var(--uiui-border);
+  background: var(--uiui-bg-secondary);
 }
 
 .reflog-files {
@@ -89,7 +89,7 @@
   white-space: nowrap;
   direction: rtl;
   text-align: left;
-  font: var(--nonu-text-sm) var(--nonu-font-mono, monospace);
+  font: var(--uiui-text-sm) var(--uiui-font-mono, monospace);
 }
 
 .reflog-diff {
@@ -102,7 +102,7 @@
 
 .reflog-empty {
   padding: 20px;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
   text-align: center;
 }
 

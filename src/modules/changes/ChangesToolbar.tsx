@@ -1,5 +1,5 @@
 import { t } from '@nonu/app/i18n';
-import { Button, Select } from '@nonu/components';
+import { Button, Select, UiuIcon } from 'uiuiui';
 
 import { FileFilter } from './FileFilter.js';
 import type { FilterStatus, SortBy } from './useChangesModel.js';
@@ -52,7 +52,7 @@ export function ListToolbar({
         title={t('groupByFolder') as string}
         onClick={onToggleGroupByFolder}
       >
-        <span className="material-symbols-outlined">folder</span>
+        <UiuIcon name="folder" />
       </Button>
       <Select
         className="svn-sort-select"
@@ -115,7 +115,7 @@ export function BulkToolbar({
           ` ${(t('selectedHidden') as (n: number) => string)(hiddenCount)}`}
       </span>
       <Button size="sm" onClick={onAdd} disabled={busy || !canAdd}>
-        <span className="material-symbols-outlined">add</span>
+        <UiuIcon name="add" />
         {t('add') as string}
       </Button>
       <Button
@@ -124,7 +124,7 @@ export function BulkToolbar({
         onClick={onRevert}
         disabled={busy || !canRevert}
       >
-        <span className="material-symbols-outlined">undo</span>
+        <UiuIcon name="undo" />
         {t('revert') as string}
       </Button>
       <Button
@@ -133,7 +133,7 @@ export function BulkToolbar({
         onClick={onDelete}
         disabled={busy || (!canDeleteLocal && !canDeleteSvn)}
       >
-        <span className="material-symbols-outlined">delete</span>
+        <UiuIcon name="delete" />
         {t('delete') as string}
       </Button>
       <Button

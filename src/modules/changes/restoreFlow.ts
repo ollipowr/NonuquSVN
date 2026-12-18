@@ -1,8 +1,8 @@
 import { t } from '@nonu/app/i18n';
-import type { useConfirmation } from '@nonu/hooks';
 import type { HostAdapter } from '@nonu/host/types';
 import { invalidateWorkspace } from '@nonu/modules/workspace';
 import { type OperationNotice, toOperationNotice } from '@nonu/svn';
+import type { useConfirmation } from 'uiuiui';
 
 type Show = ReturnType<typeof useConfirmation>['show'];
 

@@ -1,5 +1,5 @@
 import { t } from '@nonu/app/i18n';
-import { Button } from '@nonu/components';
+import { Button } from 'uiuiui';
 import { StatusBadges } from './StatusBadges.js';
 import type { Badges } from './startModel.js';
 

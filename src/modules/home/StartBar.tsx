@@ -1,11 +1,11 @@
 import { t } from '@nonu/app/i18n';
-import { Button } from '@nonu/components/ui/Button';
 import type { HostStorage } from '@nonu/host/types';
 import { loadProjectStore } from '@nonu/modules/projects/projects';
 import {
   getWorkspaceStatus,
   useWorkspaceStatusVersion,
 } from '@nonu/modules/workspace/workspaceStore';
+import { Button } from 'uiuiui';
 import { badgesFor, resumeCards, summarize } from './startModel.js';
 
 /** Row below the title bar on the start page: jump back in, plus a summary over all working copies. */

@@ -1,0 +1,232 @@
+
+/* base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--uiui-bg);
+  color: var(--uiui-text);
+  font-family: var(--uiui-font-ui);
+  font-size: var(--uiui-text-base);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--uiui-scrollbar);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--uiui-scrollbar-hover);
+}
+
+/* folder picker */
+.svn-standalone-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+  padding: 32px;
+  background: var(--uiui-bg);
+  color: var(--uiui-text);
+}
+
+.svn-standalone-picker h2 {
+  margin: 0;
+  font-size: var(--uiui-icon-lg); /* large heading matches icon-lg scale */
+  font-weight: 600;
+  color: var(--uiui-text);
+}
+.svn-standalone-logo {
+  width: 128px;
+  height: 128px;
+  margin-bottom: 14px;
+  display: block;
+  color: var(--uiui-accent, var(--uiui-text));
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 12;
+  stroke-linecap: round;
+  filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--uiui-accent, #7c9cff) 24%, transparent));
+}
+
+.svn-standalone-recent-label {
+  margin: 8px 0 4px;
+  font-size: var(--uiui-text-sm);
+  text-transform: uppercase;
+  color: var(--uiui-text-muted);
+  letter-spacing: 0.08em;
+}
+
+.svn-standalone-recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 560px;
+}
+
+.svn-standalone-recent-item {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--uiui-bg-secondary);
+  border: 1px solid var(--uiui-border);
+  border-radius: 4px;
+  color: var(--uiui-text);
+  font-size: var(--uiui-text-base);
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+
+.svn-standalone-recent-item:hover {
+  background: var(--uiui-bg-tertiary);
+}
+
+.svn-btn-primary {
+  background: var(--uiui-primary) !important;
+  color: #fff !important;
+  border-color: var(--uiui-primary) !important;
+  font-weight: 600;
+}
+
+.svn-btn-primary:hover {
+  filter: brightness(1.15);
+}
+
+/* SVN-missing warning banner */
+.svn-missing-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--uiui-warning) 15%, var(--uiui-bg-secondary));
+  border: 1px solid var(--uiui-warning);
+  border-radius: 4px;
+  color: var(--uiui-text);
+  font-size: var(--uiui-text-md);
+  margin: 8px;
+}
+
+/* shell / path bar / checkout form */
+.svn-standalone-shell { display: flex; flex-direction: column; height: 100%; }
+.svn-standalone-home-shell { display: flex; flex: 1; min-height: 0; min-width: 0; }
+.svn-standalone-home-content { display: flex; flex: 1; min-height: 0; min-width: 0; }
+.svn-standalone-home-content[hidden] { display: none; }
+.svn-standalone-home-column { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.svn-standalone-main { flex: 1; min-height: 0; }
+.svn-standalone-pathbar {
+  display: flex; align-items: center; gap: 8px; padding: 4px 8px;
+  background: var(--uiui-bg-secondary); border-bottom: 1px solid var(--uiui-border);
+  color: var(--uiui-text-muted); font-size: var(--uiui-text-md);
+}
+.svn-standalone-path { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+.svn-standalone-row { display: flex; gap: 8px; align-items: center; }
+.svn-standalone-row > input { flex: 1; }
+.svn-standalone-form { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 560px; }
+.svn-standalone-form h3 { margin: 0; font-size: var(--uiui-text-lg); }
+.svn-standalone-form input {
+  padding: 6px 8px; background: var(--uiui-bg-secondary); color: var(--uiui-text);
+  border: 1px solid var(--uiui-border); border-radius: 4px; font-size: var(--uiui-text-base);
+}
+.svn-standalone-error { margin: 0; max-height: 140px; overflow: auto; font-size: var(--uiui-text-md); color: var(--uiui-error, #e55); white-space: pre-wrap; }
+
+/* custom title bar (native frame hidden, OS draws only window buttons) */
+.svn-titlebar {
+  flex: none; height: 36px; display: flex; align-items: center; gap: 8px;
+  padding: 0 140px 0 12px; /* right gap = native min/max/close overlay */
+  background: var(--uiui-bg-secondary); color: var(--uiui-text-muted);
+  border-bottom: 1px solid var(--uiui-border); font-size: var(--uiui-text-md);
+  -webkit-app-region: drag; user-select: none;
+}
+.svn-titlebar-app-icon { flex: none; width: 16px; height: 16px; color: var(--uiui-text); overflow: visible; }
+.svn-titlebar-icon { flex: none; color: var(--uiui-primary); }
+.svn-titlebar-title { font-weight: 600; color: var(--uiui-text); }
+.svn-menubar { display: flex; margin-left: 8px; -webkit-app-region: no-drag; }
+.uiui-menu { position: relative; }
+.uiui-menu-popup {
+  position: absolute; top: 28px; left: 0; z-index: 1000; min-width: 220px; padding: 4px;
+  background: var(--uiui-bg-tertiary); border: 1px solid var(--uiui-border); border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.uiui-menu-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border: 0;
+  border-radius: 4px; background: transparent; color: var(--uiui-text); font: inherit; text-align: left; cursor: pointer;
+}
+.uiui-menu-item:hover { background: var(--uiui-bg-hover); }
+.uiui-menu-check { width: 14px; color: var(--uiui-primary); }
+.uiui-menu-label { flex: 1; }
+.svn-menu-hint { color: var(--uiui-text-faint); font-size: var(--uiui-text-sm); }
+.uiui-menu-sep { height: 1px; margin: 4px 6px; background: var(--uiui-border); }
+#root { display: flex; flex-direction: column; }
+.svn-standalone-picker { flex: 1; min-height: 0; height: auto; }
+
+.svn-titlebar-ws {
+  flex: none; min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px;
+  background: var(--uiui-bg-secondary); color: var(--uiui-text-muted); border-bottom: 1px solid var(--uiui-border);
+  font-size: var(--uiui-text-md);
+}
+.svn-titlebar-btn, .svn-titlebar-icon-btn { -webkit-app-region: no-drag; flex: none; }
+.svn-titlebar-btn { height: 24px; padding: 0 10px; }
+.svn-titlebar-btn--uptodate, .uiui-btn.svn-titlebar-btn--uptodate:disabled {
+  background: transparent; border: 1px solid var(--uiui-success); color: var(--uiui-success); opacity: 1;
+}
+.svn-titlebar-reponame {
+  flex: none; color: var(--uiui-primary); font-family: var(--uiui-font-mono); font-weight: 600;
+}
+.svn-titlebar-rev { flex: none; font-family: var(--uiui-font-mono); color: var(--uiui-text-faint); }
+.svn-titlebar-path {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  direction: rtl; text-align: left; color: var(--uiui-text-faint);
+}
+.svn-titlebar-icon-btn {
+  display: flex; align-items: center; justify-content: center; width: 26px; height: 24px; border: 0;
+  border-radius: 4px; background: transparent; color: var(--uiui-text-muted); cursor: default;
+}
+.svn-titlebar-icon-btn:hover:not(:disabled) { background: var(--uiui-bg-hover); color: var(--uiui-text); }
+.svn-titlebar-icon-btn:disabled { opacity: 0.5; }
+
+.svn-titlebar-projectname {
+  flex: none; height: 24px; padding: 0 6px; border: 0; border-radius: 4px; background: transparent;
+  color: var(--uiui-text); font: inherit; font-weight: 600; cursor: default; -webkit-app-region: no-drag;
+}
+.svn-titlebar-projectname:hover { background: var(--uiui-bg-hover); }
+.svn-switcher-anchor { position: relative; display: flex; align-items: center; gap: 2px; -webkit-app-region: no-drag; }
+.svn-titlebar-branch-select { -webkit-app-region: no-drag; }
+.svn-titlebar-branch-select .uiui-select-trigger {
+  border: 0; background: transparent; color: var(--uiui-text-muted); height: 24px; padding: 0 8px; gap: 2px;
+}
+.svn-titlebar-branch-select .uiui-select-trigger:hover,
+.svn-titlebar-branch-select .uiui-select-trigger.is-open { background: var(--uiui-bg-hover); color: var(--uiui-text); border-color: transparent; }
+.svn-titlebar-branch-select .uiui-select-popup { min-width: 200px; max-height: 320px; overflow-y: auto; }
+
+/* terminal body */
+.svn-terminal { background: var(--uiui-bg-secondary); }
+.svn-terminal-head { background: var(--uiui-bg-secondary); border-top: 1px solid var(--uiui-border); }
+.svn-terminal-body {
+  background: var(--uiui-bg-secondary);
+  font-family: var(--uiui-font-mono);
+  font-size: var(--uiui-text-md);
+  line-height: 1.6;
+}
+.svn-terminal-empty { background: var(--uiui-bg-secondary); }

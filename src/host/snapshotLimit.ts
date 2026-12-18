@@ -1,5 +1,5 @@
+import type { useConfirmation } from 'uiuiui';
 import { t } from '../app/i18n';
-import type { useConfirmation } from '../hooks/useConfirmation';
 import type { SnapshotFileInput } from './types';
 
 const SNAPSHOT_LIMIT_BYTES = 200 * 1024 * 1024;

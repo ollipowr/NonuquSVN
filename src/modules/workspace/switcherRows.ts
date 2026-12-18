@@ -19,16 +19,34 @@ export interface SwitcherRow {
   kind: ProjectStore['workspaces'][number]['kind'];
 }
 
-/** Local working copies grouped by project, restricted to the selected project. */
+const pathKey = (path: string) =>
+  path.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+
+const nested = (a: string, b: string) =>
+  a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
+
+/** Local working copies grouped by project, restricted to the selected project. Copies nested in or around the open one are hidden. */
 export function switcherRows(
   store: ProjectStore,
   projectId?: string,
+  currentPath?: string,
 ): SwitcherRow[] {
+  const current = currentPath && pathKey(currentPath);
   return store.projects
     .filter((p) => !projectId || p.id === projectId)
     .flatMap((p) =>
       store.workspaces
-        .filter((w) => w.projectId === p.id && w.localPath && !w.hidden)
+        .filter(
+          (w) =>
+            w.projectId === p.id &&
+            w.localPath &&
+            !w.hidden &&
+            !(
+              current &&
+              pathKey(w.localPath) !== current &&
+              nested(pathKey(w.localPath), current)
+            ),
+        )
         .map((w) => ({
           projectId: p.id,
           projectName: p.name,

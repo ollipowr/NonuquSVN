@@ -1,10 +1,15 @@
 import { t } from '@nonu/app/i18n';
-import type { AuthDialogResult, LogEntry } from '@nonu/components';
+import type { AuthDialogResult } from '@nonu/modules/auth/AuthDialog';
 import { useCallback, useRef, useState } from 'react';
+import type { LogEntry } from 'uiuiui';
 
 import {
+  type CleanupOptions,
   isAuthError,
   isConnectionError,
+  isLockedError,
+  lockedPath,
+  runCleanup,
   type SvnCredentials,
   SvnError,
 } from './svn.js';
@@ -31,6 +36,7 @@ type PendingOp = {
   ) => Promise<OperationResult>;
   refresh: boolean;
 };
+type PendingLock = PendingOp & { path: string };
 const outcomeOf = (out: OperationResult): RunOutcome =>
   typeof out === 'string' ? { text: out } : out;
 function undoActionFor(
@@ -71,15 +77,20 @@ export function useSvnOperation({
   appendLog,
   refresh,
   onUndo,
+  cwd,
 }: {
   setBusy: (busy: boolean) => void;
   setPill: (notice: OperationNotice) => void;
   appendLog: (entry: LogEntry) => void;
   refresh: () => Promise<void>;
   onUndo?: (snapshotId: string) => void;
+  /** Fallback cleanup target when svn's locked-error does not name the path. */
+  cwd?: string;
 }) {
   const [pendingAuth, setPendingAuth] = useState<PendingOp | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
+  const [pendingLock, setPendingLock] = useState<PendingLock | null>(null);
+  const [lockBusy, setLockBusy] = useState(false);
   const undoRef = useRef(onUndo);
   undoRef.current = onUndo;
   const run = useCallback(
@@ -106,7 +117,21 @@ export function useSvnOperation({
         });
         appendLog({ kind: 'success', text, ts: Date.now() });
       } catch (err) {
-        if (err instanceof SvnError && isAuthError(err)) {
+        const lockPath =
+          err instanceof SvnError && isLockedError(err)
+            ? (lockedPath(err) ?? cwd)
+            : undefined;
+        if (lockPath) {
+          setPendingLock({
+            label,
+            fn,
+            refresh: options.refresh !== false,
+            path: lockPath,
+          });
+          const p = toOperationNotice(err)!;
+          setPill(p);
+          appendLog({ ...p, ts: Date.now() });
+        } else if (err instanceof SvnError && isAuthError(err)) {
           setPendingAuth({ label, fn, refresh: options.refresh !== false });
           const p = {
             kind: 'error' as const,
@@ -137,7 +162,28 @@ export function useSvnOperation({
         if (options.refresh !== false) await refresh();
       }
     },
-    [refresh, appendLog, setBusy, setPill],
+    [refresh, appendLog, setBusy, setPill, cwd],
+  );
+
+  const onLockCleanup = useCallback(
+    async (options: CleanupOptions) => {
+      if (!pendingLock) return;
+      const { label, fn, path, refresh: doRefresh } = pendingLock;
+      setLockBusy(true);
+      try {
+        await runCleanup(path, options);
+      } catch (err) {
+        const p = toOperationNotice(err)!;
+        setPill(p);
+        appendLog({ ...p, ts: Date.now() });
+        return;
+      } finally {
+        setLockBusy(false);
+      }
+      setPendingLock(null);
+      await run(label, fn, { refresh: doRefresh });
+    },
+    [pendingLock, run, appendLog, setPill],
   );
 
   const onAuthSubmit = useCallback(
@@ -185,5 +231,9 @@ export function useSvnOperation({
     authBusy,
     onAuthSubmit,
     cancelAuth: () => setPendingAuth(null),
+    pendingLock,
+    lockBusy,
+    onLockCleanup,
+    cancelLock: () => setPendingLock(null),
   };
 }

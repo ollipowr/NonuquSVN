@@ -1,0 +1,11 @@
+.svn-cleanup-path {
+  font-size: var(--uiui-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.svn-cleanup-risky {
+  margin-left: auto;
+  font-size: var(--uiui-text-xs);
+  font-weight: 600;
+  color: var(--uiui-error);
+}

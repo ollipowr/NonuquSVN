@@ -10,14 +10,14 @@
 }
 
 .svn-row--active {
-  background: color-mix(in srgb, var(--nonu-primary) 12%, transparent);
-  border-left: 3px solid var(--nonu-primary);
+  background: color-mix(in srgb, var(--uiui-primary) 12%, transparent);
+  border-left: 3px solid var(--uiui-primary);
   padding-left: 9px;
 }
 .svn-row--checked,
 .svn-row.svn-row--highlighted,
 .svn-row.svn-row--menu-target {
-  background: color-mix(in srgb, var(--nonu-primary) 12%, transparent);
+  background: color-mix(in srgb, var(--uiui-primary) 12%, transparent);
 }
 .svn-row--indented {
   padding-left: 24px;
@@ -31,9 +31,9 @@
   width: 13px;
   height: 13px;
   margin: 0;
-  border: 1px solid var(--nonu-border);
-  border-radius: 3px;
-  background: var(--nonu-bg-secondary);
+  border: 1px solid var(--uiui-border);
+  border-radius: var(--uiui-radius-xs);
+  background: var(--uiui-bg-secondary);
   cursor: pointer;
   transition:
     background 0.12s,
@@ -41,13 +41,13 @@
 }
 .svn-row input[type="checkbox"]:hover,
 .svn-changes-head input[type="checkbox"]:hover {
-  border-color: var(--nonu-text-muted);
-  background: var(--nonu-bg-tertiary);
+  border-color: var(--uiui-text-muted);
+  background: var(--uiui-bg-tertiary);
 }
 .svn-row input[type="checkbox"]:checked,
 .svn-changes-head input[type="checkbox"]:checked {
-  background: var(--nonu-primary);
-  border-color: var(--nonu-primary);
+  background: var(--uiui-primary);
+  border-color: var(--uiui-primary);
 }
 /* Check drawn as a masked fill so it takes the theme color and scales cleanly. */
 .svn-row input[type="checkbox"]:checked::after,
@@ -55,7 +55,7 @@
   content: "";
   position: absolute;
   inset: 2px;
-  background: var(--nonu-on-primary);
+  background: var(--uiui-on-primary);
   -webkit-mask:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2 4 7.5 8.5 2.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / contain no-repeat;
@@ -65,7 +65,7 @@
 }
 .svn-row input[type="checkbox"]:focus-visible,
 .svn-changes-head input[type="checkbox"]:focus-visible {
-  outline: 2px solid var(--nonu-primary);
+  outline: 2px solid var(--uiui-primary);
   outline-offset: 1px;
 }
 .svn-row input[type="checkbox"]:disabled,
@@ -79,8 +79,8 @@
   place-items: center;
 }
 .svn-file-icon {
-  font-size: var(--nonu-icon-md);
-  color: var(--nonu-text-muted);
+  font-size: var(--uiui-icon-md);
+  color: var(--uiui-text-muted);
 }
 .svn-path {
   overflow: hidden;
@@ -89,19 +89,19 @@
   min-width: 0;
   direction: rtl;
   text-align: left;
-  font: var(--nonu-text-sm) var(--nonu-font-mono, monospace);
+  font: var(--uiui-text-sm) var(--uiui-font-mono, monospace);
 }
 .svn-lock-indicator {
-  font-size: var(--nonu-icon-sm, 14px);
+  font-size: var(--uiui-icon-sm, 14px);
   vertical-align: -2px;
   margin-left: 4px;
-  color: var(--nonu-warning);
+  color: var(--uiui-warning);
 }
 .svn-mtime {
   width: 116px;
   overflow: hidden;
   text-align: right;
-  color: var(--nonu-text-faint);
+  color: var(--uiui-text-faint);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -130,13 +130,13 @@
 .svn-row-action-slot:empty {
   display: none;
 }
-.svn-row-action-slot .svn-btn.svn-btn--ghost {
+.svn-row-action-slot .uiui-btn.uiui-btn--ghost {
   padding: 0;
   height: 19px;
   width: 16px;
 }
-.svn-row-action-slot .svn-btn.svn-btn--ghost .material-symbols-outlined {
-  font-size: var(--nonu-icon-sm);
+.svn-row-action-slot .uiui-btn.uiui-btn--ghost .tabler-icon {
+  font-size: var(--uiui-icon-sm);
 }
 
 .svn-folder-row {
@@ -145,32 +145,32 @@
   gap: 4px;
   width: 100%;
   padding: 3px 8px;
-  background: var(--nonu-bg-secondary);
+  background: var(--uiui-bg-secondary);
   border: none;
-  border-bottom: 1px solid var(--nonu-border);
-  color: var(--nonu-text-muted);
+  border-bottom: 1px solid var(--uiui-border);
+  color: var(--uiui-text-muted);
   font: inherit;
-  font-size: var(--nonu-text-sm);
+  font-size: var(--uiui-text-sm);
   cursor: pointer;
   text-align: left;
   user-select: none;
 }
 .svn-folder-row:hover {
-  background: var(--nonu-bg-tertiary);
-  color: var(--nonu-text);
+  background: var(--uiui-bg-hover);
+  color: var(--uiui-text);
 }
 .svn-folder-row--menu-target {
-  background: color-mix(in srgb, var(--nonu-primary, #4a9eff) 10%, transparent);
+  background: color-mix(in srgb, var(--uiui-primary, #4a9eff) 10%, transparent);
 }
 .svn-folder-chevron {
-  font-size: var(--nonu-icon-md);
+  font-size: var(--uiui-icon-md);
   flex-shrink: 0;
-  color: var(--nonu-text-muted);
+  color: var(--uiui-text-muted);
 }
 .svn-folder-icon {
-  font-size: var(--nonu-text-base);
+  font-size: var(--uiui-text-base);
   flex-shrink: 0;
-  color: var(--nonu-primary);
+  color: var(--uiui-primary);
   opacity: 0.7;
 }
 .svn-folder-name {
@@ -178,15 +178,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: var(--nonu-font-mono, monospace);
+  font-family: var(--uiui-font-mono, monospace);
   min-width: 0;
 }
 .svn-folder-count {
   flex-shrink: 0;
-  font-size: var(--nonu-text-xs);
-  color: var(--nonu-text-faint);
-  background: var(--nonu-bg-tertiary);
-  border-radius: 8px;
+  font-size: var(--uiui-text-xs);
+  color: var(--uiui-text-faint);
+  background: var(--uiui-bg-tertiary);
+  border-radius: var(--uiui-radius-lg);
   padding: 0 5px;
   min-width: 16px;
   text-align: center;
@@ -201,15 +201,15 @@
   pointer-events: none;
 }
 .svn-row-skeleton__bar {
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--nonu-text) 12%, transparent);
+  border-radius: var(--uiui-radius-xs);
+  background: color-mix(in srgb, var(--uiui-text) 12%, transparent);
   animation: svn-skeleton-pulse 1.4s ease-in-out infinite;
   flex-shrink: 0;
 }
 .svn-row-skeleton__bar--checkbox {
   width: 13px;
   height: 13px;
-  border-radius: 2px;
+  border-radius: var(--uiui-radius-xs);
 }
 .svn-row-skeleton__bar--code {
   width: 14px;
@@ -218,7 +218,7 @@
 .svn-row-skeleton__bar--icon {
   width: 14px;
   height: 14px;
-  border-radius: 2px;
+  border-radius: var(--uiui-radius-xs);
 }
 .svn-row-skeleton__bar--path {
   height: 11px;

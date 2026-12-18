@@ -1,6 +1,5 @@
 import { t } from '@nonu/app/i18n';
-import { Button, Splitter } from '@nonu/components';
-import { useDiffSplit } from '@nonu/hooks/useDiffSplit';
+import { useDiffSplit } from '@nonu/modules/changes/useDiffSplit';
 import { highlightLine, languageForPath } from '@nonu/utils';
 import React, {
   forwardRef,
@@ -10,6 +9,7 @@ import React, {
   useMemo,
   useRef,
 } from 'react';
+import { Button, Splitter, UiuIcon } from 'uiuiui';
 import { wrapRange } from './conflicts.js';
 import { wordDiff } from './diffHunks.js';
 import { nextChangeIndex } from './diffNavigation.js';
@@ -93,13 +93,12 @@ export function DiffHeader({
       </span>
       {children}
       {readOnly && (
-        <span
-          className="material-symbols-outlined svn-diff-readonly"
+        <UiuIcon
+          name="lock"
+          className="svn-diff-readonly"
           title={t('diffReadOnly') as string}
           aria-label={t('diffReadOnly') as string}
-        >
-          lock
-        </span>
+        />
       )}
     </div>
   );
@@ -134,7 +133,7 @@ export function DiffControls({
           aria-label={t('prevChange') as string}
           onClick={() => onJump('prev')}
         >
-          <span className="material-symbols-outlined">arrow_upward</span>
+          <UiuIcon name="arrow_upward" />
         </Button>
         <Button
           variant="mode"
@@ -142,7 +141,7 @@ export function DiffControls({
           aria-label={t('nextChange') as string}
           onClick={() => onJump('next')}
         >
-          <span className="material-symbols-outlined">arrow_downward</span>
+          <UiuIcon name="arrow_downward" />
         </Button>
       </div>
       {mode === 'split' && onSyncScrollChange && (
@@ -154,7 +153,7 @@ export function DiffControls({
           aria-label={t('syncDiffScroll') as string}
           onClick={() => onSyncScrollChange(!syncScroll)}
         >
-          <span className="material-symbols-outlined">sync_alt</span>
+          <UiuIcon name="sync_alt" />
         </Button>
       )}
       <div
@@ -170,7 +169,7 @@ export function DiffControls({
           aria-label={t('inlineDiff') as string}
           onClick={() => onModeChange('inline')}
         >
-          <span className="material-symbols-outlined">view_stream</span>
+          <UiuIcon name="view_stream" />
         </Button>
         <Button
           variant="mode"
@@ -181,7 +180,7 @@ export function DiffControls({
           aria-label={t('splitDiff') as string}
           onClick={() => onModeChange('split')}
         >
-          <span className="material-symbols-outlined">view_column_2</span>
+          <UiuIcon name="view_column_2" />
         </Button>
       </div>
     </>
@@ -445,7 +444,7 @@ export const DiffView = forwardRef<
               l >= 0 ? line(rows[l], l, 'old') : emptySide(u),
             )}
           </div>
-          <Splitter direction="h" onMouseDown={split.onMouseDown} />
+          <Splitter direction="h" {...split.splitter} />
           <div
             className="svn-split-pane"
             onScroll={(event) => handleSyncScroll(event, 'new')}

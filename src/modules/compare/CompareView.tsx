@@ -1,5 +1,4 @@
 import { t } from '@nonu/app/i18n';
-import { Button, Select, ViewHeader } from '@nonu/components';
 import {
   DiffView,
   type DiffViewHandle,
@@ -14,6 +13,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { Button, Select, UiuIcon, ViewHeader } from 'uiuiui';
 import './CompareView.css';
 import {
   type BranchRegistry,
@@ -134,7 +134,7 @@ export function CompareView({ registry, cwd, run, onMerge }: CompareViewProps) {
             onChange={setLeftId}
           />
         </label>
-        <span className="material-symbols-outlined">sync_alt</span>
+        <UiuIcon name="sync_alt" />
         <label className="svn-compare-pick">
           {t('compareRight') as string}
           <Select
@@ -168,7 +168,7 @@ export function CompareView({ registry, cwd, run, onMerge }: CompareViewProps) {
               onClick={() => void load(true)}
               disabled={loading}
             >
-              <span className="material-symbols-outlined">refresh</span>
+              <UiuIcon name="refresh" />
             </Button>
           </ViewHeader>
           <div className="svn-compare-cols">

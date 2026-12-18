@@ -1,0 +1,27 @@
+[data-theme="turtle-svn"] {
+  --uiui-bg: #ffffff;
+  color-scheme: light;
+  --uiui-bg-secondary: #f0f0f0;
+  --uiui-bg-tertiary: #e1e1e1;
+  --uiui-bg-hover: rgba(51, 153, 255, 0.12);
+  --uiui-bg-selected: #3399ff;
+  --uiui-bg-active: #cce8ff;
+  --uiui-text: #000000;
+  --uiui-text-muted: #3c3c3c;
+  --uiui-text-faint: #6d6d6d;
+  --uiui-text-disabled: #a0a0a0;
+  --uiui-border: #717171;
+  --uiui-border-focus: #0078d7;
+  --uiui-primary: #0078d7;
+  --uiui-primary-hover: #005a9e;
+  --uiui-link: #0000ee;
+  --uiui-link-hover: #551a8b;
+  --uiui-success: #008000;
+  --uiui-error: #cc0000;
+  --uiui-warning: #d98c00;
+  --uiui-info: #0078d7;
+  --uiui-external: #744da9;
+  --uiui-font-mono: "Consolas", "Courier New", monospace;
+  --uiui-scrollbar: #c1c1c1;
+  --uiui-scrollbar-hover: #a8a8a8;
+}

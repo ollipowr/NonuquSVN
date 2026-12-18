@@ -293,6 +293,45 @@ export function isConnectionError(err: SvnError): boolean {
   return CONNECTION_FAILED.test(`${err.message}\n${err.stderr}`);
 }
 
+const WC_LOCKED = /E155004/;
+
+export function isLockedError(err: SvnError): boolean {
+  return WC_LOCKED.test(`${err.message}\n${err.stderr}`);
+}
+
+/** Working copy root named in the error; undefined when svn's message is localized. */
+export function lockedPath(err: SvnError): string | undefined {
+  return /Working copy '([^']+)' locked/.exec(err.stderr)?.[1];
+}
+
+export interface CleanupOptions {
+  vacuumPristines: boolean;
+  removeUnversioned: boolean;
+  removeIgnored: boolean;
+}
+
+export async function runCleanup(
+  path: string,
+  options: CleanupOptions,
+): Promise<void> {
+  await runSvn(
+    [
+      'cleanup',
+      '--include-externals',
+      ...(options.vacuumPristines ? ['--vacuum-pristines'] : []),
+      ...(options.removeUnversioned ? ['--remove-unversioned'] : []),
+      ...(options.removeIgnored ? ['--remove-ignored'] : []),
+    ],
+    path,
+  );
+  // Missing externals ("!") are skipped by cleanup on the root, so clean them directly.
+  const { stdout } = await runSvn(['status', '--non-interactive'], path);
+  for (const line of stdout.split(/\r?\n/)) {
+    if (!line.startsWith('!')) continue;
+    await runSvn(['cleanup'], line.slice(1).trim());
+  }
+}
+
 export function isAuthError(err: SvnError): boolean {
   if (isConnectionError(err)) return false;
   return AUTH_REQUIRED.test(`${err.message}\n${err.stderr}`);

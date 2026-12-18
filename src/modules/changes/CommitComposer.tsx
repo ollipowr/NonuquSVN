@@ -1,10 +1,11 @@
 import { t } from '@nonu/app/i18n';
-import { Button, Splitter } from '@nonu/components';
-import { TextArea } from '@nonu/components/ui/TextInput';
 import type { SvnChange } from '@nonu/svn';
 import type { MouseEventHandler } from 'react';
+import { Button, Splitter, TextArea } from 'uiuiui';
 
 import './CommitComposer.css';
+
+export const COMMIT_MIN_HEIGHT = 60;
 
 export function CommitComposer({
   message,
@@ -15,6 +16,8 @@ export function CommitComposer({
   conflictedSelected,
   commitHeight,
   startCommitSplitterDrag,
+  setCommitHeight,
+  maxCommitHeight,
   onGenerateMessage,
   onCommit,
 }: {
@@ -26,6 +29,8 @@ export function CommitComposer({
   conflictedSelected: SvnChange[];
   commitHeight: number;
   startCommitSplitterDrag: MouseEventHandler;
+  setCommitHeight: (height: number) => void;
+  maxCommitHeight: () => number;
   onGenerateMessage: () => void;
   onCommit: () => void;
 }) {
@@ -34,6 +39,11 @@ export function CommitComposer({
       <Splitter
         direction="v"
         onMouseDown={startCommitSplitterDrag}
+        value={commitHeight}
+        min={COMMIT_MIN_HEIGHT}
+        max={maxCommitHeight}
+        onChange={setCommitHeight}
+        reverse
         variant="ghost"
       />
       <div className="svn-commit" style={{ height: commitHeight }}>

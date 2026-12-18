@@ -1,7 +1,7 @@
 import { t } from '@nonu/app/i18n';
-import { Dialog } from '@nonu/components';
 import type { SvnLogEntry } from '@nonu/svn';
 import React from 'react';
+import { Dialog, UiuIcon } from 'uiuiui';
 import './LogDialog.css';
 
 function formatLogDate(iso: string): string {
@@ -29,7 +29,7 @@ export function LogDialog({ path, entries, onClose }: LogDialogProps) {
           <div className="svn-log-entry-head">
             <span className="svn-log-rev">r{entry.revision}</span>
             <span className="svn-log-author">
-              <span className="material-symbols-outlined">person</span>
+              <UiuIcon name="person" />
               {entry.author || '—'}
             </span>
             <span className="svn-log-date">{formatLogDate(entry.date)}</span>

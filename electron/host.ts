@@ -40,6 +40,9 @@ declare global {
       appAction(action: 'quit' | 'reload' | 'devtools'): Promise<void>;
       zoom(delta: number): void;
       setTitleBarTheme(color: string, symbolColor: string): Promise<void>;
+      appUpdateState(): Promise<import('../src/host/appUpdate').AppUpdateState>;
+      appUpdateInstall(): Promise<void>;
+      onAppUpdateState(listener: (state: import('../src/host/appUpdate').AppUpdateState) => void): () => void;
       appIconUrl(): string;
       devClearStorage(): Promise<void>;
       resetAllData(): Promise<void>;

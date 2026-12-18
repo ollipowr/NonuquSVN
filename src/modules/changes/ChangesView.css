@@ -3,10 +3,10 @@
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
-  border-bottom: 1px solid var(--nonu-border);
-  background: var(--nonu-bg-secondary);
-  color: var(--nonu-text-muted);
-  font-size: var(--nonu-text-sm);
+  border-bottom: 1px solid var(--uiui-border);
+  background: var(--uiui-bg-secondary);
+  color: var(--uiui-text-muted);
+  font-size: var(--uiui-text-sm);
   line-height: 1;
   flex-shrink: 0;
   height: 26px;
@@ -19,5 +19,5 @@
 
 .svn-head-spinner {
   margin-left: auto;
-  color: var(--nonu-primary, #4a9eff);
+  color: var(--uiui-primary, #4a9eff);
 }

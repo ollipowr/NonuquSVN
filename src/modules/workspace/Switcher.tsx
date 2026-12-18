@@ -1,7 +1,7 @@
 import { t } from '@nonu/app/i18n';
-import { Select } from '@nonu/components/ui/Select';
 import type { ProjectStore } from '@nonu/modules/projects/projects';
 import type { MouseEvent as ReactMouseEvent } from 'react';
+import { Select, UiuIcon } from 'uiuiui';
 import { changeCount } from './statusBadges.js';
 import { type SwitcherRow, switcherRows } from './switcherRows.js';
 import {
@@ -34,7 +34,7 @@ export function Switcher({
   disabled?: boolean;
 }) {
   useWorkspaceStatusVersion();
-  const rows = switcherRows(store, projectId);
+  const rows = switcherRows(store, projectId, currentPath);
   const current = rows.find(
     (row) => workspaceKey(row.localPath) === workspaceKey(currentPath),
   );
@@ -52,21 +52,17 @@ export function Switcher({
       trigger={
         label ? (
           <>
-            <span
-              className="svn-workspace-choice-icon material-symbols-outlined"
-              aria-hidden="true"
-            >
-              account_tree
-            </span>
+            <UiuIcon
+              name="account_tree"
+              className="svn-workspace-choice-icon"
+            />
             <span className="svn-workspace-choice-text">
               <span className="svn-workspace-choice-kicker">
                 {t('currentBranch')}
               </span>
-              <span className="svn-select-label">{label}</span>
+              <span className="uiui-select-label">{label}</span>
             </span>
-            <span className="material-symbols-outlined" aria-hidden="true">
-              expand_more
-            </span>
+            <UiuIcon name="expand_more" />
           </>
         ) : undefined
       }
@@ -94,7 +90,7 @@ export function Switcher({
           title:
             dirty > 0
               ? (t('branchChangesHint') as (n: number) => string)(dirty)
-              : undefined,
+              : row.localPath,
           adornment: (
             <span className="svn-workspace-copy-status">
               {dirty > 0 && (

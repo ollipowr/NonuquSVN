@@ -1,10 +1,15 @@
 import { t } from '@nonu/app/i18n';
-import { Button, ProgressBar, Select } from '@nonu/components';
-import { Spinner } from '@nonu/components/ui/Spinner';
-import { TextField } from '@nonu/components/ui/TextField';
 import { RevisionList } from '@nonu/modules/history';
 import type { OperationResult, SvnCredentials } from '@nonu/svn';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Button,
+  ProgressBar,
+  Select,
+  Spinner,
+  TextField,
+  UiuIcon,
+} from 'uiuiui';
 import './MergeView.css';
 import {
   type BranchEntry,
@@ -513,7 +518,7 @@ export function MergeView({
                   <React.Fragment key={index}>
                     {index === 1 && (
                       <div className="svn-merge-arrow">
-                        <span className="material-symbols-outlined">east</span>
+                        <UiuIcon name="east" />
                         <Button
                           icon
                           disabled={loading || !source?.localPath}
@@ -524,9 +529,7 @@ export function MergeView({
                           }}
                           title={t('mergeSwap') as string}
                         >
-                          <span className="material-symbols-outlined">
-                            swap_horiz
-                          </span>
+                          <UiuIcon name="swap_horiz" />
                         </Button>
                       </div>
                     )}
@@ -553,7 +556,7 @@ export function MergeView({
                           ]}
                           onChange={onChange}
                           variant="filled"
-                          className="svn-menu--fullwidth"
+                          className="uiui-menu--fullwidth"
                         />
                       </label>
                       {index === 0 && sourceId === 'custom-merge-source' && (
@@ -572,11 +575,7 @@ export function MergeView({
                               isCurrent ? 'svn-merge-status--current' : ''
                             }
                           >
-                            {isCurrent && (
-                              <span className="material-symbols-outlined">
-                                check
-                              </span>
-                            )}
+                            {isCurrent && <UiuIcon name="check" />}
                             {isCurrent
                               ? (t('mergeUpToDate') as string)
                               : status?.updateAvailable === true
@@ -593,7 +592,7 @@ export function MergeView({
             <div className="svn-auth-hint">
               {t('mergeNoCommitHint') as string}
             </div>
-            <div className="svn-auth-actions svn-merge-actions">
+            <div className="dialog-actions svn-merge-actions">
               <div
                 className={`svn-merge-inline-status${loading ? ' svn-merge-inline-status--loading' : ''}`}
               >
@@ -637,7 +636,7 @@ export function MergeView({
           <div className="svn-merge-revisions-step">
             {guard ? (
               <div className="svn-merge-guard">
-                <span className="material-symbols-outlined">warning</span>
+                <UiuIcon name="warning" />
                 <div>
                   <div>
                     {(t('mergeTargetDirty') as (n: number) => string)(
@@ -645,7 +644,7 @@ export function MergeView({
                     )}
                   </div>
                 </div>
-                <div className="svn-auth-actions svn-merge-actions">
+                <div className="dialog-actions svn-merge-actions">
                   <span className="svn-merge-inline-status" />
                   <div className="svn-merge-action-buttons">
                     <Button onClick={onUpdateTarget}>
@@ -741,11 +740,11 @@ export function MergeView({
                 </div>
                 {hasGap && (
                   <div className="svn-merge-warn">
-                    <span className="material-symbols-outlined">info</span>
+                    <UiuIcon name="info" />
                     {t('mergeGapWarning') as string}
                   </div>
                 )}
-                <div className="svn-auth-actions svn-merge-actions">
+                <div className="dialog-actions svn-merge-actions">
                   <span className="svn-merge-inline-status" />
                   <div className="svn-merge-action-buttons">
                     <Button onClick={() => setStep('direction')}>
@@ -814,7 +813,7 @@ export function MergeView({
                 <div className="svn-auth-hint">
                   {t('mergeNoCommitHint') as string}
                 </div>
-                <div className="svn-auth-actions svn-merge-actions">
+                <div className="dialog-actions svn-merge-actions">
                   <span className="svn-merge-inline-status" />
                   <div className="svn-merge-action-buttons">
                     <Button onClick={() => setStep('revisions')}>
@@ -877,7 +876,7 @@ export function MergeView({
             <div className="svn-auth-hint">
               {t('mergeNoCommitHint') as string}
             </div>
-            <div className="svn-auth-actions">
+            <div className="dialog-actions">
               <Button variant="primary" onClick={onClose}>
                 {t('mergeClose') as string}
               </Button>
